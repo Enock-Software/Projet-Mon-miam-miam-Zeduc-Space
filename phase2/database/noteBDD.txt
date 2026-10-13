@@ -1,0 +1,1 @@
+Le serveur ou bien le service lancé en arrière plan pour l'activation de notre SGBD mySQL est le XAMPP.

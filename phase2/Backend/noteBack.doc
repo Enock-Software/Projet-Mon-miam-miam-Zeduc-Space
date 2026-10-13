@@ -1,0 +1,114 @@
+﻿Différentes méthodes pour tester et visualiser le travail du Backend
+
+1. L'URL locale classique (via XAMPP et le dossier public/).
+
+2. Postman (parfait pour simuler le frontend et tester les routes/contrôleurs backend sans interface graphique).
+
+3. Le serveur intégré PHP (php -S localhost:8000), qui est une alternative rapide et pratique à XAMPP.
+
+
+
+Voici la liste structurée des fonctions Backend (PHP) à créer pour le projet Mon Miam Miam, combinant les flux des diagrammes UML et les règles/contraintes strictes issues du fichier 02_contraintes.sql pour ne pas s'égarer. Ce sera notre feuille de route pour y aller fonction par fonction avec des conditions (if, while, etc.) :
+
+1. Module d'Authentification & Gestion des Utilisateurs
+login($email, $mot_de_passe)
+
+Règle / Contrainte BDD : Vérifie l'unicité de l'email (uq_utilisateur_email). Hachage et vérification via password_verify().
+
+Logique Backend (if/else) : if ($user && password_verify($mot_de_passe, $user['mot_de_passe'])) { ... } else { /* Erreur identifiants */ }.
+
+inscrireUtilisateur($data)
+
+Règle / Contrainte BDD : L'insertion doit respecter l'unicité de l'email et générer un code parrainage unique (uq_utilisateur_parrain). Le statut par défaut est 'actif' et le rôle par défaut 'etudiant'.
+
+gererCompteEmploye($action, $id) (Réservé Admin/Gérant)
+
+Permet de créer, modifier ou désactiver un compte employé (statut_compte passé à 'inactif').
+
+2. Module Catalogue & Plats (Espace Admin / Gérant / Étudiant)
+getMenuDuJour()
+
+Logique Backend : Récupère les plats où disponible = 1, triés en plaçant le plat_du_jour = 1 en premier.
+
+modifierPlat($id_plat, $data)
+
+Règle / Contrainte BDD : Vérifier avec un if que le prix saisi est strictement supérieur à 0 (ck_plat_prix : prix > 0).
+
+3. Module Commandes & Panier (Le cœur de l'application)
+passerCommande($id_utilisateur, $panier, $mode_service, $adresse, $points_utilises)
+
+Règles / Contraintes BDD majeures :
+
+ck_commande_montant : montant_total >= 0 et reduction >= 0.
+
+ck_commande_livraison : Condition critique à coder (if) -> Si mode_service == 'livraison', alors adresse_livraison ne doit PAS être vide (IS NOT NULL), sinon bloquer la commande.
+
+ck_commande_points : Vérifier que le client possède assez de points si points_utilises > 0.
+
+Règle métier : 1000 FCFA dépensés = 1 point acquis (points_accumules).
+
+validerCommande($id_commande, $id_employe) (Espace Employé)
+
+Passe le statut de 'en_attente' à 'validee' ou 'en_preparation', et enregistre l'identifiant de l'employé validateur (id_validateur) ainsi que la date_validation.
+
+4. Module Paiement
+effectuerPaiement($id_commande, $montant, $mode_paiement)
+
+Règle / Contrainte BDD :
+
+Contrainte d'unicité uq_paiement_commande : Une commande ne peut avoir qu'un seul enregistrement de paiement principal (1 commande = 0 ou 1 paiement). Utiliser un try/catch en PHP ou un if pour vérifier si un paiement existe déjà.
+
+ck_paiement_montant : montant >= 0.
+
+5. Module Fidélité & Parrainage
+crediterPointsFidelite($id_utilisateur, $nombre_points, $source, $id_commande)
+
+Règle BDD : ck_point_nombre -> nombre_points > 0. La source peut être 'commande', 'parrainage', 'jeu' ou 'offre'.
+
+appliquerParrainage($id_filleul, $code_parrain)
+
+Règles / Contraintes BDD :
+
+ck_parrainer_different : Condition obligatoire (if) -> Vérifier que id_parrain != id_filleul pour empêcher qu'un utilisateur ne se parraine pas lui-même !
+
+Un filleul ne peut avoir qu'un seul parrain (clé primaire sur id_filleul).
+
+6. Module Avis & Commentaires
+laisserCommentaire($id_commande, $note, $contenu)
+
+Règles / Contraintes BDD :
+
+uq_commentaire_commande : Une seule note/commentaire par commande (1 commande = 0 ou 1 commentaire). Mettre une condition if pour vérifier si un commentaire existe déjà pour cette commande avant d'insérer.
+
+ck_commentaire_note : Condition de validation (if) -> La note doit impérativement être comprise entre 1 et 5 (note BETWEEN 1 AND 5).
+
+7. Module Réclamations
+deposerReclamation($id_utilisateur, $id_commande, $objet, $description)
+
+repondreReclamation($id_reclamation, $id_employe, $reponse) (Employé)
+
+arbitrerReclamation($id_reclamation, $id_gerant, $decision) (Gérant)
+
+Met à jour le statut ('resolue', 'rejetee') et enregistre l'arbitre (id_arbitre).
+
+8. Module Paramètres Globaux & Cookies
+verifierConsentementCookie($id_utilisateur)
+
+Enregistre l'acceptation ou le refus (accepte à 1 ou 0) dans consentement_cookie.
+
+modifierParametreApp($id_utilisateur, $id_parametre, $nouvelle_valeur)
+
+Trace l'historique des modifications dans la table modifier.
+
+
+
+
+Voici le rôle de chacun de ces dossiers dans notre architecture :
+
+config : Contient les fichiers de configuration globale de l'application (paramètres de l'environnement, constantes, etc.).
+controllers : Contient les contrôleurs qui font l'intermédiaire entre l'utilisateur et l'application (ils reçoivent les requêtes, appellent les modèles et décident quelle vue afficher).   
+includes : Contient les éléments réutilisables partagés (comme la connexion à la base de données avec le Singlenotredb.php).   
+models : Contient la logique métier et les classes qui gèrent les interactions directes avec la base de données (requêtes SQL, objets).   
+public : Le point d'entrée unique de notreapplication (index.php) et les fichiers accessibles directement par le serveur web (CSS, JS, images).   
+routes : Contient la gestion des routes de l'application pour rediriger les URL entrantes vers les bons contrôleurs.
+tests : Contient les scripts de tests (tests unitaires, etc.) pour vérifier le bon fonctionnement de notrecode.

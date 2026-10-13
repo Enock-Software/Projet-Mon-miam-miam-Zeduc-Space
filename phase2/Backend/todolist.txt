@@ -1,0 +1,35 @@
+Voici la To-Do List étape par étape, classée dans l'ordre logique de développement :
+
+Étape 1 : Configuration (config/)
+
+[ok] Créer db.php pour la connexion PDO unique (Database::getInstance()).
+
+[ok] Créer un fichier de configuration globale (config.php).
+
+Étape 2 : Modèles (models/)
+
+[ok] Finir les méthodes CRUD pour tous les modèles (Plat.php, Commande.php, Paiement.php, PointFidelite.php, Reclamation.php).
+
+[ ] Ajouter les fonctions spécifiques et les conditions métier (vérifications de prix, unicité, etc.).
+
+Étape 3 : Contrôleurs (controllers/)
+
+[ ] Créer les contrôleurs correspondants (PlatController.php, CommandeController.php, etc.) pour gérer les sessions, les requêtes et faire le lien avec les modèles.
+
+Étape 4 : Routes (routes/ ou routeur)
+
+[ ] Centraliser le système de routage pour diriger les URL vers les bons contrôleurs et actions.
+
+Étape 5 : Public (public/)
+
+[ ] Configurer le fichier .htaccess (gestion des URLs propres).
+
+[ ] Créer le fichier index.php (point d'entrée unique de l'application).
+
+Étape 6 : Vues (views/)
+
+[ ] Intégrer les fichiers HTML/CSS/JS fournis par les codeurs Frontend en les transformant en fichiers .php dynamiques.
+
+Étape 7 : Tests & Validations
+
+[ ] Tester les flux complets (inscription, connexion, passage de commande, paiement).

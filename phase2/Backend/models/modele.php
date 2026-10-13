@@ -1,0 +1,1 @@
+<!-- Ce fichier aura pour rôle de centraliser tout ce qui est commun dans tous les modules -->
