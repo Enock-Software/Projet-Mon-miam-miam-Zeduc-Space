@@ -1,0 +1,759 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.2.9 Chrome/140.0.7339.249 Electron/38.7.2 Safari/537.36" version="29.2.9">
+  <diagram id="uce" name="Cas d&#39;utilisation - Étudiant">
+    <mxGraphModel dx="2530" dy="1613" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="4425" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;strokeWidth=2;verticalAlign=top;align=center;fontStyle=1;fontSize=15;" value="Système « Mon Miam Miam » – Espace Étudiant" vertex="1">
+          <mxGeometry height="4305" width="1010" x="230" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=14;fontStyle=1;" value="Étudiant" vertex="1">
+          <mxGeometry height="142" width="100" x="40" y="2070" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=13;" value="S&#39;inscrire" vertex="1">
+          <mxGeometry height="76" width="320" x="340" y="162" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" edge="1" parent="1" source="c3" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=2;" target="c4" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="295" y="2162" />
+              <mxPoint x="295" y="200" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c6" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=12;" value="Saisir nom, email, téléphone, localisation et mot de passe (1 majuscule + 1 chiffre)" vertex="1">
+          <mxGeometry height="80" width="470" x="800" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" edge="1" parent="1" source="c4" style="endArrow=open;endSize=12;endFill=0;dashed=1;dashPattern=8 4;html=1;strokeColor=#000000;strokeWidth=2;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;" target="c6" value="«include»">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="200" />
+              <mxPoint x="700" y="120" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c8" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=12;" value="Vérifier le compte dans la base de données" vertex="1">
+          <mxGeometry height="60" width="380" x="800" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" edge="1" parent="1" source="c4" style="endArrow=open;endSize=12;endFill=0;dashed=1;dashPattern=8 4;html=1;strokeColor=#000000;strokeWidth=2;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;" target="c8" value="«include»">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="200" />
+              <mxPoint x="700" y="200" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c10" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=12;" value="Saisir un code de parrainage (facultatif)" vertex="1">
+          <mxGeometry height="60" width="380" x="800" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" edge="1" parent="1" source="c10" style="endArrow=open;endSize=12;endFill=0;dashed=1;dashPattern=8 4;html=1;strokeColor=#000000;strokeWidth=2;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;" target="c4" value="«extend»">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="280" />
+              <mxPoint x="700" y="200" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c12" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=13;" value="Se connecter" vertex="1">
+          <mxGeometry height="76" width="320" x="340" y="382" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" edge="1" parent="1" source="c3" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=2;" target="c12" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="295" y="2162" />
+              <mxPoint x="295" y="420" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c14" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=12;" value="Vérifier le compte" vertex="1">
+          <mxGeometry height="60" width="380" x="800" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" edge="1" parent="1" source="c12" style="endArrow=open;endSize=12;endFill=0;dashed=1;dashPattern=8 4;html=1;strokeColor=#000000;strokeWidth=2;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;" target="c14" value="«include»">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="420" />
+              <mxPoint x="700" y="380" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c16" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=12;" value="Afficher « Compte invalide, réessayez »" vertex="1">
+          <mxGeometry height="60" width="380" x="800" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" edge="1" parent="1" source="c16" style="endArrow=open;endSize=12;endFill=0;dashed=1;dashPattern=8 4;html=1;strokeColor=#000000;strokeWidth=2;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;" target="c12" value="«extend»">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="460" />
+              <mxPoint x="700" y="420" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c18" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=13;" value="Récupérer son mot de passe (lien de récupération)" vertex="1">
+          <mxGeometry height="76" width="320" x="340" y="519" as="geometry" />
+        </mxCell>
+        <mxCell id="c19" edge="1" parent="1" source="c3" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=2;" target="c18" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="295" y="2162" />
+              <mxPoint x="295" y="557" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c20" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=13;" value="Se déconnecter" vertex="1">
+          <mxGeometry height="76" width="320" x="340" y="614" as="geometry" />
+        </mxCell>
+        <mxCell id="c21" edge="1" parent="1" source="c3" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=2;" target="c20" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="295" y="2162" />
+              <mxPoint x="295" y="652" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c22" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=13;" value="Gérer le consentement aux cookies" vertex="1">
+          <mxGeometry height="76" width="320" x="340" y="752" as="geometry" />
+        </mxCell>
+        <mxCell id="c23" edge="1" parent="1" source="c3" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=2;" target="c22" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="295" y="2162" />
+              <mxPoint x="295" y="790" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c24" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=12;" value="Accepter les cookies" vertex="1">
+          <mxGeometry height="60" width="380" x="800" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="c25" edge="1" parent="1" source="c24" style="endArrow=block;endSize=14;endFill=0;html=1;strokeColor=#000000;strokeWidth=2;" target="c22" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="750" />
+              <mxPoint x="700" y="790" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c26" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=12;" value="Refuser les cookies" vertex="1">
+          <mxGeometry height="60" width="380" x="800" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="c27" edge="1" parent="1" source="c26" style="endArrow=block;endSize=14;endFill=0;html=1;strokeColor=#000000;strokeWidth=2;" target="c22" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="830" />
+              <mxPoint x="700" y="790" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c28" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=13;" value="Consulter la page d&#39;accueil : menu du jour et promotions" vertex="1">
+          <mxGeometry height="76" width="320" x="340" y="889" as="geometry" />
+        </mxCell>
+        <mxCell id="c29" edge="1" parent="1" source="c3" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=2;" target="c28" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="295" y="2162" />
+              <mxPoint x="295" y="927" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c30" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=13;" value="Consulter les événements" vertex="1">
+          <mxGeometry height="76" width="320" x="340" y="984" as="geometry" />
+        </mxCell>
+        <mxCell id="c31" edge="1" parent="1" source="c3" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=2;" target="c30" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="295" y="2162" />
+              <mxPoint x="295" y="1022" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c32" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=13;" value="Composer le panier" vertex="1">
+          <mxGeometry height="76" width="320" x="340" y="1162" as="geometry" />
+        </mxCell>
+        <mxCell id="c33" edge="1" parent="1" source="c3" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=2;" target="c32" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="295" y="2162" />
+              <mxPoint x="295" y="1200" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c34" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=12;" value="Ajouter un article au panier" vertex="1">
+          <mxGeometry height="60" width="380" x="800" y="1090" as="geometry" />
+        </mxCell>
+        <mxCell id="c35" edge="1" parent="1" source="c32" style="endArrow=open;endSize=12;endFill=0;dashed=1;dashPattern=8 4;html=1;strokeColor=#000000;strokeWidth=2;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;" target="c34" value="«include»">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="1200" />
+              <mxPoint x="700" y="1120" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c36" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=12;" value="Modifier les quantités" vertex="1">
+          <mxGeometry height="60" width="380" x="800" y="1170" as="geometry" />
+        </mxCell>
+        <mxCell id="c37" edge="1" parent="1" source="c32" style="endArrow=open;endSize=12;endFill=0;dashed=1;dashPattern=8 4;html=1;strokeColor=#000000;strokeWidth=2;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;" target="c36" value="«include»">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="1200" />
+              <mxPoint x="700" y="1200" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c38" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=12;" value="Retirer un article" vertex="1">
+          <mxGeometry height="60" width="380" x="800" y="1250" as="geometry" />
+        </mxCell>
+        <mxCell id="c39" edge="1" parent="1" source="c32" style="endArrow=open;endSize=12;endFill=0;dashed=1;dashPattern=8 4;html=1;strokeColor=#000000;strokeWidth=2;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;" target="c38" value="«include»">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="1200" />
+              <mxPoint x="700" y="1280" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c40" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=13;" value="Choisir le mode de service" vertex="1">
+          <mxGeometry height="76" width="320" x="340" y="1382" as="geometry" />
+        </mxCell>
+        <mxCell id="c41" edge="1" parent="1" source="c3" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=2;" target="c40" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="295" y="2162" />
+              <mxPoint x="295" y="1420" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c42" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=12;" value="Sur place (indiquer l&#39;heure d&#39;arrivée)" vertex="1">
+          <mxGeometry height="60" width="380" x="800" y="1350" as="geometry" />
+        </mxCell>
+        <mxCell id="c43" edge="1" parent="1" source="c42" style="endArrow=block;endSize=14;endFill=0;html=1;strokeColor=#000000;strokeWidth=2;" target="c40" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="1380" />
+              <mxPoint x="700" y="1420" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c44" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=12;" value="Livraison (indiquer la localisation)" vertex="1">
+          <mxGeometry height="60" width="380" x="800" y="1430" as="geometry" />
+        </mxCell>
+        <mxCell id="c45" edge="1" parent="1" source="c44" style="endArrow=block;endSize=14;endFill=0;html=1;strokeColor=#000000;strokeWidth=2;" target="c40" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="1460" />
+              <mxPoint x="700" y="1420" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c46" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=13;" value="Passer et confirmer une commande" vertex="1">
+          <mxGeometry height="76" width="320" x="340" y="1562" as="geometry" />
+        </mxCell>
+        <mxCell id="c47" edge="1" parent="1" source="c3" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=2;" target="c46" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="295" y="2162" />
+              <mxPoint x="295" y="1600" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c48" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=12;" value="Enregistrer la commande" vertex="1">
+          <mxGeometry height="60" width="380" x="800" y="1530" as="geometry" />
+        </mxCell>
+        <mxCell id="c49" edge="1" parent="1" source="c46" style="endArrow=open;endSize=12;endFill=0;dashed=1;dashPattern=8 4;html=1;strokeColor=#000000;strokeWidth=2;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;" target="c48" value="«include»">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="1600" />
+              <mxPoint x="700" y="1560" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c50" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=12;" value="Cumuler les points gagnés (1000 F = 1 point)" vertex="1">
+          <mxGeometry height="60" width="380" x="800" y="1610" as="geometry" />
+        </mxCell>
+        <mxCell id="c51" edge="1" parent="1" source="c46" style="endArrow=open;endSize=12;endFill=0;dashed=1;dashPattern=8 4;html=1;strokeColor=#000000;strokeWidth=2;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;" target="c50" value="«include»">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="1600" />
+              <mxPoint x="700" y="1640" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c52" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=13;" value="Payer sa commande en ligne" vertex="1">
+          <mxGeometry height="76" width="320" x="340" y="1982" as="geometry" />
+        </mxCell>
+        <mxCell id="c53" edge="1" parent="1" source="c3" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=2;" target="c52" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="295" y="2162" />
+              <mxPoint x="295" y="2020" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c54" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=12;" value="Choisir le mode de paiement (carte bancaire, mobile money…)" vertex="1">
+          <mxGeometry height="60" width="380" x="800" y="1710" as="geometry" />
+        </mxCell>
+        <mxCell id="c55" edge="1" parent="1" source="c52" style="endArrow=open;endSize=12;endFill=0;dashed=1;dashPattern=8 4;html=1;strokeColor=#000000;strokeWidth=2;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;" target="c54" value="«include»">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="2020" />
+              <mxPoint x="700" y="1740" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c56" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=12;" value="Afficher la facture et la saisir" vertex="1">
+          <mxGeometry height="60" width="380" x="800" y="1790" as="geometry" />
+        </mxCell>
+        <mxCell id="c57" edge="1" parent="1" source="c52" style="endArrow=open;endSize=12;endFill=0;dashed=1;dashPattern=8 4;html=1;strokeColor=#000000;strokeWidth=2;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;" target="c56" value="«include»">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="2020" />
+              <mxPoint x="700" y="1820" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c58" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=12;" value="Vérifier le compte / numéro" vertex="1">
+          <mxGeometry height="60" width="380" x="800" y="1870" as="geometry" />
+        </mxCell>
+        <mxCell id="c59" edge="1" parent="1" source="c52" style="endArrow=open;endSize=12;endFill=0;dashed=1;dashPattern=8 4;html=1;strokeColor=#000000;strokeWidth=2;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;" target="c58" value="«include»">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="2020" />
+              <mxPoint x="700" y="1900" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c60" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=12;" value="Vérifier le solde" vertex="1">
+          <mxGeometry height="60" width="380" x="800" y="1950" as="geometry" />
+        </mxCell>
+        <mxCell id="c61" edge="1" parent="1" source="c52" style="endArrow=open;endSize=12;endFill=0;dashed=1;dashPattern=8 4;html=1;strokeColor=#000000;strokeWidth=2;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;" target="c60" value="«include»">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="2020" />
+              <mxPoint x="700" y="1980" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c62" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=12;" value="Gérer la transaction de paiement" vertex="1">
+          <mxGeometry height="60" width="380" x="800" y="2030" as="geometry" />
+        </mxCell>
+        <mxCell id="c63" edge="1" parent="1" source="c52" style="endArrow=open;endSize=12;endFill=0;dashed=1;dashPattern=8 4;html=1;strokeColor=#000000;strokeWidth=2;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;" target="c62" value="«include»">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="2020" />
+              <mxPoint x="700" y="2060" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c64" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=12;" value="Afficher « Solde insuffisant, réessayez »" vertex="1">
+          <mxGeometry height="60" width="380" x="800" y="2110" as="geometry" />
+        </mxCell>
+        <mxCell id="c65" edge="1" parent="1" source="c64" style="endArrow=open;endSize=12;endFill=0;dashed=1;dashPattern=8 4;html=1;strokeColor=#000000;strokeWidth=2;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;" target="c52" value="«extend»">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="2140" />
+              <mxPoint x="700" y="2020" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c66" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=12;" value="Afficher « Paiement échoué »" vertex="1">
+          <mxGeometry height="60" width="380" x="800" y="2190" as="geometry" />
+        </mxCell>
+        <mxCell id="c67" edge="1" parent="1" source="c66" style="endArrow=open;endSize=12;endFill=0;dashed=1;dashPattern=8 4;html=1;strokeColor=#000000;strokeWidth=2;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;" target="c52" value="«extend»">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="2220" />
+              <mxPoint x="700" y="2020" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c68" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=12;" value="Afficher « Paiement validé »" vertex="1">
+          <mxGeometry height="60" width="380" x="800" y="2270" as="geometry" />
+        </mxCell>
+        <mxCell id="c69" edge="1" parent="1" source="c52" style="endArrow=open;endSize=12;endFill=0;dashed=1;dashPattern=8 4;html=1;strokeColor=#000000;strokeWidth=2;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;" target="c68" value="«include»">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="2020" />
+              <mxPoint x="700" y="2300" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c70" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=13;" value="Utiliser ses points de fidélité pour payer" vertex="1">
+          <mxGeometry height="76" width="320" x="340" y="2442" as="geometry" />
+        </mxCell>
+        <mxCell id="c71" edge="1" parent="1" source="c3" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=2;" target="c70" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="295" y="2162" />
+              <mxPoint x="295" y="2480" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c72" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=12;" value="Vérifier le nombre de points actuel" vertex="1">
+          <mxGeometry height="60" width="380" x="800" y="2370" as="geometry" />
+        </mxCell>
+        <mxCell id="c73" edge="1" parent="1" source="c70" style="endArrow=open;endSize=12;endFill=0;dashed=1;dashPattern=8 4;html=1;strokeColor=#000000;strokeWidth=2;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;" target="c72" value="«include»">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="2480" />
+              <mxPoint x="700" y="2400" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c74" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=12;" value="Appliquer la réduction (15 points = 1000 F) et déduire les points" vertex="1">
+          <mxGeometry height="60" width="380" x="800" y="2450" as="geometry" />
+        </mxCell>
+        <mxCell id="c75" edge="1" parent="1" source="c70" style="endArrow=open;endSize=12;endFill=0;dashed=1;dashPattern=8 4;html=1;strokeColor=#000000;strokeWidth=2;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;" target="c74" value="«include»">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="2480" />
+              <mxPoint x="700" y="2480" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c76" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=12;" value="Afficher « Points insuffisants, payez autrement »" vertex="1">
+          <mxGeometry height="60" width="380" x="800" y="2530" as="geometry" />
+        </mxCell>
+        <mxCell id="c77" edge="1" parent="1" source="c76" style="endArrow=open;endSize=12;endFill=0;dashed=1;dashPattern=8 4;html=1;strokeColor=#000000;strokeWidth=2;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;" target="c70" value="«extend»">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="2560" />
+              <mxPoint x="700" y="2480" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c78" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=13;" value="Consulter son solde de points (profil)" vertex="1">
+          <mxGeometry height="76" width="320" x="340" y="2622" as="geometry" />
+        </mxCell>
+        <mxCell id="c79" edge="1" parent="1" source="c3" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=2;" target="c78" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="295" y="2162" />
+              <mxPoint x="295" y="2660" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c80" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=12;" value="Afficher le solde actuel" vertex="1">
+          <mxGeometry height="60" width="380" x="800" y="2630" as="geometry" />
+        </mxCell>
+        <mxCell id="c81" edge="1" parent="1" source="c78" style="endArrow=open;endSize=12;endFill=0;dashed=1;dashPattern=8 4;html=1;strokeColor=#000000;strokeWidth=2;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;" target="c80" value="«include»">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="2660" />
+              <mxPoint x="700" y="2660" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c82" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=13;" value="Consulter l&#39;historique des points" vertex="1">
+          <mxGeometry height="76" width="320" x="340" y="2762" as="geometry" />
+        </mxCell>
+        <mxCell id="c83" edge="1" parent="1" source="c3" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=2;" target="c82" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="295" y="2162" />
+              <mxPoint x="295" y="2800" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c84" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=12;" value="Voir les points accumulés à chaque commande" vertex="1">
+          <mxGeometry height="60" width="380" x="800" y="2730" as="geometry" />
+        </mxCell>
+        <mxCell id="c85" edge="1" parent="1" source="c82" style="endArrow=open;endSize=12;endFill=0;dashed=1;dashPattern=8 4;html=1;strokeColor=#000000;strokeWidth=2;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;" target="c84" value="«include»">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="2800" />
+              <mxPoint x="700" y="2760" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c86" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=12;" value="Voir les points expirés (validité 12 mois)" vertex="1">
+          <mxGeometry height="60" width="380" x="800" y="2810" as="geometry" />
+        </mxCell>
+        <mxCell id="c87" edge="1" parent="1" source="c86" style="endArrow=open;endSize=12;endFill=0;dashed=1;dashPattern=8 4;html=1;strokeColor=#000000;strokeWidth=2;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;" target="c82" value="«extend»">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="2840" />
+              <mxPoint x="700" y="2800" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c88" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=13;" value="Générer son code de parrainage" vertex="1">
+          <mxGeometry height="76" width="320" x="340" y="2902" as="geometry" />
+        </mxCell>
+        <mxCell id="c89" edge="1" parent="1" source="c3" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=2;" target="c88" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="295" y="2162" />
+              <mxPoint x="295" y="2940" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c90" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=12;" value="Sauvegarder le code dans la base de données" vertex="1">
+          <mxGeometry height="60" width="380" x="800" y="2910" as="geometry" />
+        </mxCell>
+        <mxCell id="c91" edge="1" parent="1" source="c88" style="endArrow=open;endSize=12;endFill=0;dashed=1;dashPattern=8 4;html=1;strokeColor=#000000;strokeWidth=2;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;" target="c90" value="«include»">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="2940" />
+              <mxPoint x="700" y="2940" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c92" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=13;" value="Partager son code de parrainage" vertex="1">
+          <mxGeometry height="76" width="320" x="340" y="2999" as="geometry" />
+        </mxCell>
+        <mxCell id="c93" edge="1" parent="1" source="c3" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=2;" target="c92" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="295" y="2162" />
+              <mxPoint x="295" y="3037" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c94" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=13;" value="Utiliser un code de parrainage (inscription / première commande)" vertex="1">
+          <mxGeometry height="76" width="320" x="340" y="3097" as="geometry" />
+        </mxCell>
+        <mxCell id="c95" edge="1" parent="1" source="c3" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=2;" target="c94" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="295" y="2162" />
+              <mxPoint x="295" y="3135" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c96" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=12;" value="Vérifier la validité du code" vertex="1">
+          <mxGeometry height="60" width="380" x="800" y="3105" as="geometry" />
+        </mxCell>
+        <mxCell id="c97" edge="1" parent="1" source="c94" style="endArrow=open;endSize=12;endFill=0;dashed=1;dashPattern=8 4;html=1;strokeColor=#000000;strokeWidth=2;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;" target="c96" value="«include»">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="3135" />
+              <mxPoint x="700" y="3135" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c98" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=13;" value="Suivre ses parrainages (filleuls et récompenses)" vertex="1">
+          <mxGeometry height="76" width="320" x="340" y="3237" as="geometry" />
+        </mxCell>
+        <mxCell id="c99" edge="1" parent="1" source="c3" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=2;" target="c98" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="295" y="2162" />
+              <mxPoint x="295" y="3275" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c100" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=12;" value="Voir l&#39;état de la 1ère commande de chaque filleul" vertex="1">
+          <mxGeometry height="60" width="380" x="800" y="3205" as="geometry" />
+        </mxCell>
+        <mxCell id="c101" edge="1" parent="1" source="c98" style="endArrow=open;endSize=12;endFill=0;dashed=1;dashPattern=8 4;html=1;strokeColor=#000000;strokeWidth=2;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;" target="c100" value="«include»">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="3275" />
+              <mxPoint x="700" y="3235" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c102" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=12;" value="Voir si la récompense est attribuée ou non" vertex="1">
+          <mxGeometry height="60" width="380" x="800" y="3285" as="geometry" />
+        </mxCell>
+        <mxCell id="c103" edge="1" parent="1" source="c98" style="endArrow=open;endSize=12;endFill=0;dashed=1;dashPattern=8 4;html=1;strokeColor=#000000;strokeWidth=2;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;" target="c102" value="«include»">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="3275" />
+              <mxPoint x="700" y="3315" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c104" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=13;" value="Recevoir des points de récompense de parrainage" vertex="1">
+          <mxGeometry height="76" width="320" x="340" y="3377" as="geometry" />
+        </mxCell>
+        <mxCell id="c105" edge="1" parent="1" source="c3" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=2;" target="c104" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="295" y="2162" />
+              <mxPoint x="295" y="3415" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c106" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=12;" value="Ajouter les points au solde après la 1ère commande du filleul" vertex="1">
+          <mxGeometry height="60" width="380" x="800" y="3385" as="geometry" />
+        </mxCell>
+        <mxCell id="c107" edge="1" parent="1" source="c104" style="endArrow=open;endSize=12;endFill=0;dashed=1;dashPattern=8 4;html=1;strokeColor=#000000;strokeWidth=2;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;" target="c106" value="«include»">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="3415" />
+              <mxPoint x="700" y="3415" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c108" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=13;" value="Consulter l&#39;historique de ses commandes" vertex="1">
+          <mxGeometry height="76" width="320" x="340" y="3517" as="geometry" />
+        </mxCell>
+        <mxCell id="c109" edge="1" parent="1" source="c3" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=2;" target="c108" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="295" y="2162" />
+              <mxPoint x="295" y="3555" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c110" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=12;" value="Consulter le détail d&#39;une transaction" vertex="1">
+          <mxGeometry height="60" width="380" x="800" y="3485" as="geometry" />
+        </mxCell>
+        <mxCell id="c111" edge="1" parent="1" source="c108" style="endArrow=open;endSize=12;endFill=0;dashed=1;dashPattern=8 4;html=1;strokeColor=#000000;strokeWidth=2;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;" target="c110" value="«include»">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="3555" />
+              <mxPoint x="700" y="3515" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c112" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=12;" value="Soumettre une réclamation sur cette commande" vertex="1">
+          <mxGeometry height="60" width="380" x="800" y="3565" as="geometry" />
+        </mxCell>
+        <mxCell id="c113" edge="1" parent="1" source="c112" style="endArrow=open;endSize=12;endFill=0;dashed=1;dashPattern=8 4;html=1;strokeColor=#000000;strokeWidth=2;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;" target="c108" value="«extend»">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="3595" />
+              <mxPoint x="700" y="3555" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c114" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=13;" value="Laisser un commentaire après livraison" vertex="1">
+          <mxGeometry height="76" width="320" x="340" y="3657" as="geometry" />
+        </mxCell>
+        <mxCell id="c115" edge="1" parent="1" source="c3" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=2;" target="c114" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="295" y="2162" />
+              <mxPoint x="295" y="3695" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c116" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=12;" value="Saisir et enregistrer le commentaire" vertex="1">
+          <mxGeometry height="60" width="380" x="800" y="3665" as="geometry" />
+        </mxCell>
+        <mxCell id="c117" edge="1" parent="1" source="c114" style="endArrow=open;endSize=12;endFill=0;dashed=1;dashPattern=8 4;html=1;strokeColor=#000000;strokeWidth=2;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;" target="c116" value="«include»">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="3695" />
+              <mxPoint x="700" y="3695" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c118" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=13;" value="Déposer une réclamation (problème sur une commande)" vertex="1">
+          <mxGeometry height="76" width="320" x="340" y="3757" as="geometry" />
+        </mxCell>
+        <mxCell id="c119" edge="1" parent="1" source="c3" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=2;" target="c118" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="295" y="2162" />
+              <mxPoint x="295" y="3795" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c120" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=12;" value="Enregistrer la réclamation" vertex="1">
+          <mxGeometry height="60" width="380" x="800" y="3765" as="geometry" />
+        </mxCell>
+        <mxCell id="c121" edge="1" parent="1" source="c118" style="endArrow=open;endSize=12;endFill=0;dashed=1;dashPattern=8 4;html=1;strokeColor=#000000;strokeWidth=2;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;" target="c120" value="«include»">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="3795" />
+              <mxPoint x="700" y="3795" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c122" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=13;" value="Suivre l&#39;état d&#39;une réclamation" vertex="1">
+          <mxGeometry height="76" width="320" x="340" y="3857" as="geometry" />
+        </mxCell>
+        <mxCell id="c123" edge="1" parent="1" source="c3" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=2;" target="c122" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="295" y="2162" />
+              <mxPoint x="295" y="3895" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c124" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=12;" value="Voir la réponse apportée" vertex="1">
+          <mxGeometry height="60" width="380" x="800" y="3865" as="geometry" />
+        </mxCell>
+        <mxCell id="c125" edge="1" parent="1" source="c122" style="endArrow=open;endSize=12;endFill=0;dashed=1;dashPattern=8 4;html=1;strokeColor=#000000;strokeWidth=2;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;" target="c124" value="«include»">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="3895" />
+              <mxPoint x="700" y="3895" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c126" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=13;" value="Participer aux mini-jeux et événements" vertex="1">
+          <mxGeometry height="76" width="320" x="340" y="4037" as="geometry" />
+        </mxCell>
+        <mxCell id="c127" edge="1" parent="1" source="c3" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=2;" target="c126" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="295" y="2162" />
+              <mxPoint x="295" y="4075" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c128" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=12;" value="Récupérer les jeux, événements et lots" vertex="1">
+          <mxGeometry height="60" width="380" x="800" y="3965" as="geometry" />
+        </mxCell>
+        <mxCell id="c129" edge="1" parent="1" source="c126" style="endArrow=open;endSize=12;endFill=0;dashed=1;dashPattern=8 4;html=1;strokeColor=#000000;strokeWidth=2;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;" target="c128" value="«include»">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="4075" />
+              <mxPoint x="700" y="3995" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c130" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=12;" value="Gagner des prix ou des points supplémentaires" vertex="1">
+          <mxGeometry height="60" width="380" x="800" y="4045" as="geometry" />
+        </mxCell>
+        <mxCell id="c131" edge="1" parent="1" source="c126" style="endArrow=open;endSize=12;endFill=0;dashed=1;dashPattern=8 4;html=1;strokeColor=#000000;strokeWidth=2;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;" target="c130" value="«include»">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="4075" />
+              <mxPoint x="700" y="4075" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c132" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=12;" value="Mettre à jour les points gagnés" vertex="1">
+          <mxGeometry height="60" width="380" x="800" y="4125" as="geometry" />
+        </mxCell>
+        <mxCell id="c133" edge="1" parent="1" source="c126" style="endArrow=open;endSize=12;endFill=0;dashed=1;dashPattern=8 4;html=1;strokeColor=#000000;strokeWidth=2;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;" target="c132" value="«include»">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="4075" />
+              <mxPoint x="700" y="4155" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c134" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=13;" value="Consulter le classement des 10 meilleurs clients" vertex="1">
+          <mxGeometry height="76" width="320" x="340" y="4217" as="geometry" />
+        </mxCell>
+        <mxCell id="c135" edge="1" parent="1" source="c3" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=2;" target="c134" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="295" y="2162" />
+              <mxPoint x="295" y="4255" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c136" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=12;" value="Filtrer par jour, semaine ou mois" vertex="1">
+          <mxGeometry height="60" width="380" x="800" y="4225" as="geometry" />
+        </mxCell>
+        <mxCell id="c137" edge="1" parent="1" source="c136" style="endArrow=open;endSize=12;endFill=0;dashed=1;dashPattern=8 4;html=1;strokeColor=#000000;strokeWidth=2;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;" target="c134" value="«extend»">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="4255" />
+              <mxPoint x="700" y="4255" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c138" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=14;fontStyle=1;" value="Passerelle de paiement" vertex="1">
+          <mxGeometry height="140" width="140" x="1260" y="1970" as="geometry" />
+        </mxCell>
+        <mxCell id="c139" edge="1" parent="1" source="c62" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=2;" target="c138" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

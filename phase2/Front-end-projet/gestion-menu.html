@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestion du menu - Mon Miam Miam</title>
+  <link rel="stylesheet" href="styles/gestion-menu.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div>
+        <div class="sidebar__brand">Mon <span class="highlight">Miam</span> Miam</div>
+        <div class="sidebar__tag">ESPACE EMPLOYÉ</div>
+        
+        <nav class="sidebar__nav">
+          <a href="dashboard.html" class="sidebar__link">Tableau de bord</a>
+          <a href="commandes.html" class="sidebar__link">Commandes</a>
+          <a href="gestion-menu.html" class="sidebar__link sidebar__link--active">Gestion du menu</a>
+          <a href="reclamations.html" class="sidebar__link">Réclamations</a>
+          <a href="statistiques.html" class="sidebar__link">Statistiques</a>
+          
+          <div class="sidebar__group">
+            <a href="profil.html" class="sidebar__link">Profil</a>
+            <a href="connexion.html" class="sidebar__link sidebar__link--gold">Déconnexion</a>
+          </div>
+        </nav>
+      </div>
+
+      <img src="Assets/floral.png" alt="Motif floral" class="sidebar__floral">
+    </aside>
+
+    <main class="main-content">
+      <header class="page-header">
+        <h1 class="page-header__title">Gestion du menu</h1>
+        <p class="page-header__subtitle">Ce que vous créez ici s'affiche sur la page d'accueil.</p>
+      </header>
+
+      <!-- Plats & boissons -->
+      <section class="section-block">
+        <div class="section-block__header">
+          <h2 class="section-title">Plats & boissons</h2>
+          <button class="btn btn--gold-sm">+ Ajouter un plat</button>
+        </div>
+
+        <div class="card-list">
+          <div class="menu-item">
+            <div class="menu-item__info">
+              <strong>Jus de bissap</strong> <span class="muted">&bull; Boisson &bull; 800 F</span>
+              <p class="desc">Fait maison, servi bien frais</p>
+            </div>
+            <div class="menu-item__actions">
+              <span class="badge badge--black">Au menu du jour</span>
+              <span class="badge badge--gold">En attente</span>
+              <button class="btn-text">Modifier</button>
+              <button class="btn-text btn-text--red">Supprimer</button>
+            </div>
+          </div>
+
+          <div class="menu-item">
+            <div class="menu-item__info">
+              <strong>Jus de pamplemousse</strong> <span class="muted">&bull; Boisson &bull; 1 000 F</span>
+              <p class="desc">Pressé du jour</p>
+            </div>
+            <div class="menu-item__actions">
+              <span class="badge badge--white">Menu du jour</span>
+              <span class="badge badge--gold">En attente</span>
+              <button class="btn-text">Modifier</button>
+              <button class="btn-text btn-text--red">Supprimer</button>
+            </div>
+          </div>
+
+          <div class="menu-item">
+            <div class="menu-item__info">
+              <strong>Beignets haricots</strong> <span class="muted">&bull; Entrée &bull; 500 F</span>
+              <p class="desc">Le classique du matin, sauce maison</p>
+            </div>
+            <div class="menu-item__actions">
+              <span class="badge badge--black">Au menu du jour</span>
+              <span class="badge badge--red">Indisponible</span>
+              <button class="btn-text">Modifier</button>
+              <button class="btn-text btn-text--red">Supprimer</button>
+            </div>
+          </div>
+
+          <div class="menu-item">
+            <div class="menu-item__info">
+              <strong>Ndolé</strong> <span class="muted">&bull; Plat &bull; 1 000 F</span>
+              <p class="desc">Arachides, crevettes, bœuf, plantain</p>
+            </div>
+            <div class="menu-item__actions">
+              <span class="badge badge--black">Au menu du jour</span>
+              <span class="badge badge--gold">En attente</span>
+              <button class="btn-text">Modifier</button>
+              <button class="btn-text btn-text--red">Supprimer</button>
+            </div>
+          </div>
+
+          <div class="menu-item">
+            <div class="menu-item__info">
+              <strong>Poulet DG</strong> <span class="muted">&bull; Plat &bull; 2 000 F</span>
+              <p class="desc">Riz, plantain mûr, légumes de saison</p>
+            </div>
+            <div class="menu-item__actions">
+              <span class="badge badge--black">Au menu du jour</span>
+              <span class="badge badge--gold">En attente</span>
+              <button class="btn-text">Modifier</button>
+              <button class="btn-text btn-text--red">Supprimer</button>
+            </div>
+          </div>
+
+          <div class="menu-item">
+            <div class="menu-item__info">
+              <strong>Riz jazé</strong> <span class="muted">&bull; Plat &bull; 1 500 F</span>
+              <p class="desc">Riz parfumé, viande marinée</p>
+            </div>
+            <div class="menu-item__actions">
+              <span class="badge badge--white">Menu du jour</span>
+              <span class="badge badge--gold">En attente</span>
+              <button class="btn-text">Modifier</button>
+              <button class="btn-text btn-text--red">Supprimer</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Promotions -->
+      <section class="section-block">
+        <h2 class="section-title">Promotions (affichées sur l'accueil)</h2>
+        
+        <div class="form-card">
+          <div class="form-row">
+            <div><label>BADGE</label><input type="text" placeholder="-20 %"></div>
+            <div><label>TITRE</label><input type="text"></div>
+            <div><label>DESCRIPTION</label><input type="text"></div>
+            <div><label>VALIDITÉ</label><input type="text" placeholder="Jusqu'au 15 oct."></div>
+          </div>
+          <button class="btn btn--gold-sm">Ajouter la promotion</button>
+        </div>
+
+        <div class="promo-cards">
+          <div class="promo-mini-card">
+            <div class="promo-mini-card__header">
+              <span class="badge-circle">-20 %</span>
+              <button class="btn-text btn-text--red">Supprimer</button>
+            </div>
+            <strong>Happy Hour Étudiant</strong>
+            <p>Sur tous les plats entre 14h et 17h.</p>
+            <span class="date">Valable jusqu'au 15 oct.</span>
+          </div>
+
+          <div class="promo-mini-card">
+            <div class="promo-mini-card__header">
+              <span class="badge-circle">-15 %</span>
+              <button class="btn-text btn-text--red">Supprimer</button>
+            </div>
+            <strong>Menu Duo</strong>
+            <p>Deux plats + deux boissons à partager.</p>
+            <span class="date">Valable jusqu'au 31 oct.</span>
+          </div>
+
+          <div class="promo-mini-card">
+            <div class="promo-mini-card__header">
+              <span class="badge-circle">x 2</span>
+              <button class="btn-text btn-text--red">Supprimer</button>
+            </div>
+            <strong>Points Doublés</strong>
+            <p>Chaque commande du vendredi rapporte le double.</p>
+            <span class="date">Tous les vendredis</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Événements -->
+      <section class="section-block">
+        <h2 class="section-title">Événements (affichées sur l'accueil)</h2>
+        
+        <div class="form-card">
+          <div class="form-row">
+            <div><label>TITRE</label><input type="text"></div>
+            <div><label>DATE</label><input type="text" placeholder="dd/mm/yyyy"></div>
+            <div><label>LIEU</label><input type="text" placeholder="Terrasse"></div>
+            <div><label>HEURE</label><input type="text" placeholder="20h00"></div>
+          </div>
+          <button class="btn btn--gold-sm">Ajouter l'événement</button>
+        </div>
+
+        <div class="card-list">
+          <div class="event-item">
+            <div><span class="date-badge">12 oct.</span> <strong>Soirée Champions League</strong> &bull; Terrasse &ndash; écran Canal + &bull; 20h00</div>
+            <button class="btn-text btn-text--red">Supprimer</button>
+          </div>
+          <div class="event-item">
+            <div><span class="date-badge">18 oct.</span> <strong>Tournoi de billard</strong> &bull; Salle billard &bull; 16h00</div>
+            <button class="btn-text btn-text--red">Supprimer</button>
+          </div>
+          <div class="event-item">
+            <div><span class="date-badge">25 oct.</span> <strong>Coucher de soleil sur la Dibamba</strong> &bull; Terrasse &bull; 18h00</div>
+            <button class="btn-text btn-text--red">Supprimer</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+</body>
+</html>

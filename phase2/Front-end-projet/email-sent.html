@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-mail envoyé - Mon Miam Miam</title>
+  <link rel="stylesheet" href="Styles/forgotten-password.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="auth-container">
+    <!-- Bannière Visuelle Gauche -->
+    <div class="auth-banner">
+      <div class="auth-banner__overlay auth-banner__overlay--radial"></div>
+      <img src="floral.jpg" alt="Motif floral" class="auth-banner__floral">
+      
+      <div class="auth-banner__brand">
+        Mon <span class="highlight">Miam</span> Miam
+      </div>
+    </div>
+
+    <!-- Message de Confirmation Droite -->
+    <div class="auth-form">
+      <div class="auth-form__header" style="text-align: left;">
+        <div class="auth-form__tag">E-MAIL ENVOYÉ</div>
+        <h1 class="auth-form__title" style="font-size: 24px; line-height: 1.2;">Consultez votre boîte mail</h1>
+        <p class="auth-form__subtitle" style="margin-top: 10px; line-height: 1.5;">
+          Si un compte correspond à cette adresse, un lien de réinitialisation vient d'être envoyé. Il est valable <strong>30 minutes</strong> et utilisable une seule fois.
+        </p>
+      </div>
+
+      <div style="margin-top: 20px;">
+        <a href="reset-password.html">
+          <button type="button" class="btn-submit">J'ai cliqué sur le lien</button>
+        </a>
+        <button type="button" class="btn-outline-white">Renvoyer le lien</button>
+      </div>
+
+      <a href="connexion.html" class="auth-form__back">&larr; Retour à la connexion</a>
+
+      <div class="security-info-box">
+        Pour votre sécurité, ce message est identique que l'adresse existe ou non.
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
