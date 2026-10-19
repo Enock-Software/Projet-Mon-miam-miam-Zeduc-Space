@@ -1,0 +1,69 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg-cream: #fbf9f4;
+  --bg-dark: #000000;
+  --color-primary: #1a1a1a;
+  --color-gold-btn: #ceb893;
+  --color-gold-tag: #9a7b4f;
+  --color-muted: #777777;
+  --font-serif: 'Playfair Display', serif;
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+}
+
+body { font-family: var(--font-sans); background-color: var(--bg-cream); color: var(--color-primary); }
+
+.app-layout { display: flex; min-height: 100vh; }
+.sidebar { width: 220px; background-color: var(--bg-dark); color: #fff; padding: 30px 20px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; flex-shrink: 0; }
+.sidebar__brand { font-family: var(--font-serif); font-size: 16px; font-weight: 700; margin-bottom: 2px; }
+.sidebar__brand .highlight { font-style: italic; color: var(--color-gold-tag); }
+.sidebar__tag { font-size: 9px; letter-spacing: 1px; color: var(--color-gold-tag); font-weight: 700; margin-bottom: 35px; border-bottom: 1px solid #222; padding-bottom: 15px; }
+.sidebar__nav { display: flex; flex-direction: column; gap: 12px; }
+.sidebar__link { text-decoration: none; color: #fff; font-size: 12px; font-weight: 500; padding: 10px 14px; border-radius: 12px; }
+.sidebar__link--active { background-color: var(--color-gold-btn); color: #1a1a1a; font-weight: 700; }
+.sidebar__link--gold { color: var(--color-gold-btn); }
+.sidebar__group { margin-top: 25px; display: flex; flex-direction: column; gap: 10px; }
+.sidebar__floral { position: absolute; bottom: -20px; left: -20px; width: 140px; opacity: 0.5; pointer-events: none; }
+
+.main-content { flex: 1; padding: 40px 50px; background-color: var(--bg-cream); }
+.page-header { margin-bottom: 30px; }
+.page-header__title { font-family: var(--font-serif); font-size: 32px; font-weight: 700; margin-bottom: 5px; }
+.page-header__subtitle { font-size: 12px; color: var(--color-muted); }
+
+.section-block { margin-bottom: 35px; }
+.section-block__header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+.section-title { font-family: var(--font-serif); font-size: 20px; font-style: italic; }
+
+.btn--gold-sm { background-color: var(--color-gold-btn); border: none; padding: 6px 14px; border-radius: 12px; font-size: 11px; font-weight: 600; cursor: pointer; }
+
+.card-list { background: #fff; border: 1px solid #eae6df; border-radius: 16px; overflow: hidden; }
+.menu-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; border-bottom: 1px solid #eae6df; font-size: 11px; }
+.menu-item:last-child { border-bottom: none; }
+.menu-item .desc { font-size: 10px; color: #888; margin-top: 2px; }
+.menu-item .muted { color: #888; font-weight: normal; }
+
+.menu-item__actions { display: flex; align-items: center; gap: 8px; }
+.badge { font-size: 9px; padding: 3px 8px; border-radius: 10px; font-weight: 600; }
+.badge--black { background: #000; color: #fff; }
+.badge--white { border: 1px solid #ccc; color: #555; }
+.badge--gold { background: #f4edd8; color: #886a38; }
+.badge--red { background: #fce8e8; color: #d9534f; }
+
+.btn-text { background: none; border: none; font-size: 10px; color: #555; cursor: pointer; text-decoration: underline; }
+.btn-text--red { color: #d9534f; }
+
+/* FORM CARDS */
+.form-card { background: #fff; border: 1px solid #eae6df; border-radius: 16px; padding: 15px 20px; margin-bottom: 20px; }
+.form-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-bottom: 12px; }
+.form-row label { display: block; font-size: 9px; font-weight: 700; color: #888; margin-bottom: 4px; }
+.form-row input { width: 100%; padding: 6px 12px; border-radius: 12px; border: 1px solid #ddd; font-size: 11px; outline: none; }
+
+/* PROMO MINI CARDS */
+.promo-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+.promo-mini-card { background: #f5eedf; border-radius: 16px; padding: 15px; font-size: 11px; }
+.promo-mini-card__header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.badge-circle { background: #000; color: #fff; width: 35px; height: 35px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 11px; }
+.promo-mini-card p { font-size: 10px; color: #666; margin: 4px 0 10px 0; }
+.promo-mini-card .date { font-size: 9px; color: var(--color-gold-tag); font-weight: 600; }
+
+.event-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; border-bottom: 1px solid #eae6df; font-size: 11px; }
+.date-badge { background: var(--color-gold-btn); color: #fff; padding: 3px 8px; border-radius: 6px; font-size: 10px; font-weight: 700; margin-right: 8px; }

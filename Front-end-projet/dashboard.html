@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tableau de bord - Mon Miam Miam</title>
+  <link rel="stylesheet" href="styles/dashboard.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div>
+        <div class="sidebar__brand">Mon <span class="highlight">Miam</span> Miam</div>
+        <div class="sidebar__tag">ESPACE EMPLOYÉ</div>
+        
+        <nav class="sidebar__nav">
+          <a href="dashboard.html" class="sidebar__link sidebar__link--active">Tableau de bord</a>
+          <a href="commandes.html" class="sidebar__link">Commandes</a>
+          <a href="gestion-menu.html" class="sidebar__link">Gestion du menu</a>
+          <a href="reclamations.html" class="sidebar__link">Réclamations</a>
+          <a href="statistiques.html" class="sidebar__link">Statistiques</a>
+          
+          <div class="sidebar__group">
+            <a href="profil.html" class="sidebar__link">Profil</a>
+            <a href="connexion.html" class="sidebar__link sidebar__link--gold">Déconnexion</a>
+          </div>
+        </nav>
+      </div>
+
+      <img src="Assets/floral.png" alt="Motif floral" class="sidebar__floral">
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="page-header">
+        <h1 class="page-header__title">Bonjour, Awa</h1>
+        <p class="page-header__subtitle">Voici l'activité du jour au Zeduc@Space.</p>
+      </header>
+
+      <!-- Stat Cards -->
+      <section class="stats-grid">
+        <div class="stat-card stat-card--dark">
+          <div class="stat-card__tag">COMMANDES DU JOUR</div>
+          <div class="stat-card__value">0</div>
+          <div class="stat-card__sub">0 F encaissés aujourd'hui</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-card__tag">À VALIDER</div>
+          <div class="stat-card__value">2</div>
+          <a href="commandes.html" class="stat-card__link">Voir les commandes &rarr;</a>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-card__tag">RÉCLAMATIONS EN ATTENTE</div>
+          <div class="stat-card__value">0</div>
+          <a href="reclamations.html" class="stat-card__link">Voir les réclamations &rarr;</a>
+        </div>
+      </section>
+
+      <!-- Bottom Columns -->
+      <section class="dashboard-grid">
+        <!-- Commandes à valider -->
+        <div>
+          <h2 class="section-title">Commandes à valider</h2>
+          <div class="card-list">
+            <div class="order-item">
+              <div><strong class="order-item__num">n 207</strong> Farida SANKE-NKWEA 800F</div>
+              <span class="order-item__time">23:09</span>
+            </div>
+            <div class="order-item">
+              <div><strong class="order-item__num">n 206</strong> Farida SANKE-NKWEA 800F</div>
+              <span class="order-item__time">23:09</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Réclamations en attente -->
+        <div>
+          <h2 class="section-title">Réclamations en attente</h2>
+          <div class="empty-card">
+            Aucune réclamation en attente.
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+</body>
+</html>
