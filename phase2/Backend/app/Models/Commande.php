@@ -1,0 +1,32 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Commande extends Model
+{
+    use HasFactory;
+
+    //Le nom exacte de la table dans la BDD
+    protected $table = 'commande';
+
+    protected $primaryKey = 'id_commande';
+
+    //Les colonnes modifiables de la table
+    protected $fillable = [
+        'date_commande',
+        'montant_total',
+        'reduction',
+        'points_accumules',
+        'points_utilises',
+        'statut',
+        'mode_service',
+        'heure_arrivee',
+        'adresse_livraison',
+        'id_utilisateur',
+        'id_validateur',
+        'date_validation'
+    ];
+}
