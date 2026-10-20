@@ -14,7 +14,7 @@
   <div class="app-layout">
     <aside class="sidebar">
       <div>
-        <div class="sidebar__brand">Mon <span class="highlight">Miam</span> Miam</div>
+        <div class="sidebar__brand"><img src="Assets/Logo.png" alt="" class="brand-logo"> <span>Mon <span class="highlight">Miam</span> Miam</span></div>
         <div class="sidebar__tag">ESPACE EMPLOYÉ</div>
         
         <nav class="sidebar__nav">
@@ -32,6 +32,10 @@
       </div>
 
       <img src="Assets/floral.png" alt="Motif floral" class="sidebar__floral">
+      <div class="sidebar__profile">
+        <span class="sidebar__profile-icon" aria-hidden="true"></span>
+        <span><strong>Awa</strong><small>Employé</small></span>
+      </div>
     </aside>
 
     <main class="main-content">
@@ -43,10 +47,10 @@
       <!-- Filter Buttons -->
       <div class="filter-bar">
         <button class="filter-btn filter-btn--active">Toutes</button>
-        <button class="filter-btn">En attente</button>
-        <button class="filter-btn">Validée</button>
-        <button class="filter-btn">Servie</button>
-        <button class="filter-btn">Annulée</button>
+        <button class="filter-btn">En attente <span aria-hidden="true">◷</span></button>
+        <button class="filter-btn">Validée <span aria-hidden="true">✓</span></button>
+        <button class="filter-btn">Servie <span aria-hidden="true">⌄</span></button>
+        <button class="filter-btn">Annulée <span aria-hidden="true">▣</span></button>
       </div>
 
       <!-- Orders Table -->
@@ -131,7 +135,7 @@
           <div class="action-buttons">
             <button class="btn btn--black">Accepter la commande</button>
             <button class="btn btn--gold-light">Valider &ndash; commande servie</button>
-            <button class="btn btn--outline-red">Annulée</button>
+            <button class="btn btn--outline-red">Annuler</button>
           </div>
           <div class="total-price">Total : 800 F</div>
         </div>

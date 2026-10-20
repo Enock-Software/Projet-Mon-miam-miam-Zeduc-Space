@@ -14,24 +14,28 @@
   <div class="app-layout">
     <aside class="sidebar">
       <div>
-        <div class="sidebar__brand">Mon <span class="highlight">Miam</span> Miam</div>
+        <div class="sidebar__brand"><img src="Assets/Logo.png" alt="" class="brand-logo"> <span>Mon <span class="highlight">Miam</span> Miam</span></div>
         <div class="sidebar__tag">ESPACE EMPLOYÉ</div>
         
         <nav class="sidebar__nav">
           <a href="dashboard.html" class="sidebar__link">Tableau de bord</a>
           <a href="commandes.html" class="sidebar__link">Commandes</a>
-          <a href="gestion-menu.html" class="sidebar__link sidebar__link--active">Gestion du menu</a>
+          <a href="gestion-menu.html" class="sidebar__link sidebar__link--active">Gestion du menu <span aria-hidden="true">▤</span></a>
           <a href="reclamations.html" class="sidebar__link">Réclamations</a>
           <a href="statistiques.html" class="sidebar__link">Statistiques</a>
           
           <div class="sidebar__group">
-            <a href="profil.html" class="sidebar__link">Profil</a>
             <a href="connexion.html" class="sidebar__link sidebar__link--gold">Déconnexion</a>
           </div>
         </nav>
       </div>
 
+      <img src="Assets/floral.png" alt="" aria-hidden="true" class="sidebar__floral sidebar__floral--top">
       <img src="Assets/floral.png" alt="Motif floral" class="sidebar__floral">
+      <div class="sidebar__profile">
+        <span class="sidebar__profile-icon" aria-hidden="true"></span>
+        <span><strong>Awa</strong><small>Employé</small></span>
+      </div>
     </aside>
 
     <main class="main-content">

@@ -68,9 +68,23 @@ body {
 .auth-banner__brand {
   position: relative;
   z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 7px;
   font-family: var(--font-serif);
   font-size: 16px;
   font-weight: 700;
+}
+
+.auth-banner__brand--right {
+  justify-content: flex-end;
+}
+
+.auth-banner__brand .brand-logo {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  object-fit: contain;
 }
 
 .auth-banner__brand .highlight {
