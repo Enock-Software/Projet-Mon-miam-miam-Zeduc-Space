@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paramètres de fidélité - Mon Miam Miam</title>
+  <link rel="stylesheet" href="Styles/dashboard.css">
+  <link rel="stylesheet" href="Styles/profil.css">
+  <link rel="stylesheet" href="Styles/parametres-fidelite.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="app-layout">
+    <!-- Sidebar admin -->
+    <aside class="sidebar">
+      <div>
+        <a href="accueil.html" class="sidebar__brand"><img src="Assets/Logo.png" alt="" class="brand-logo"> <span>Mon <span class="highlight">Miam</span> Miam</span></a>
+        <div class="sidebar__tag">ESPACE ADMINISTRATEUR</div>
+
+        <nav class="sidebar__nav">
+          <a href="dashboard.html" class="sidebar__link">Tableau de bord</a>
+          <a href="#" class="sidebar__link">Comptes employés</a>
+          <a href="#" class="sidebar__link">Supervision</a>
+          <a href="parametres-fidelite.html" class="sidebar__link sidebar__link--active" aria-current="page">Paramètres de fidélité</a>
+          <a href="profil.html" class="sidebar__link">Profil</a>
+        </nav>
+      </div>
+
+      <img src="Assets/floral.png" alt="" class="sidebar__floral">
+      <a href="connexion.html" class="sidebar__logout">Se déconnecter</a>
+    </aside>
+
+    <div class="content-col">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div>
+          <div class="topbar__hello">BIENVENUE !!!!</div>
+          <div class="topbar__name">Eloisha</div>
+        </div>
+        <div class="topbar__right">
+          <button type="button" class="topbar__bell" aria-label="Notifications"></button>
+          <div class="topbar__user">
+            <span class="avatar avatar--sm" aria-hidden="true">E</span>
+            <span><strong>Eloisha</strong><small>Administratrice</small></span>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <!-- En-tête + interrupteur programme -->
+        <div class="fid-head">
+          <header class="page-header">
+            <div class="page-header__tag">PROGRAMME DE FIDÉLITÉ &amp; RÉCOMPENSES</div>
+            <h1 class="page-header__title">Paramètres de fidélité</h1>
+            <p class="page-header__subtitle">Définissez les règles de gain et de dépense des points pour fidéliser la clientèle du restaurant.</p>
+          </header>
+
+          <div class="card fid-switch">
+            <div>
+              <strong>Programme de fidélité <span id="prog-etat" class="badge badge--gold">ACTIF</span></strong>
+              <small>Attribution automatique aux caisses</small>
+            </div>
+            <input type="checkbox" id="prog-actif" class="switch" role="switch" aria-label="Activer le programme de fidélité" checked>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <section class="fid-stats">
+          <div class="card stat">
+            <span class="stat__tag">TAUX CONVERSION GAIN</span>
+            <strong class="stat__value"><span id="st-gain">10</span> pts / 1 000 F</strong>
+            <small id="st-gain-sub">Soit 1 point / 100 FCFA</small>
+          </div>
+          <div class="card stat">
+            <span class="stat__tag">VALEUR DU POINT</span>
+            <strong class="stat__value"><span id="st-val">5</span> FCFA / pt</strong>
+            <small>Remise brute directe</small>
+          </div>
+          <div class="card stat">
+            <span class="stat__tag">ADHÉRENTS ACTIFS</span>
+            <strong class="stat__value">1 420 clients</strong>
+            <small><span class="badge badge--gold">+18% ce trimestre</span></small>
+          </div>
+          <div class="card stat">
+            <span class="stat__tag">DISTRIBUÉS CE MOIS</span>
+            <strong class="stat__value">84 500 pts</strong>
+            <small>≈ 422 500 FCFA engagés</small>
+          </div>
+        </section>
+
+        <form id="form-fid">
+          <fieldset id="regles" class="fid-rules">
+            <legend class="sr-only">Règles du programme</legend>
+
+            <!-- Gain -->
+            <section class="card">
+              <h2 class="card__title">Règles de gain de points</h2>
+              <p class="card__desc">Conditions d'attribution automatique lors des commandes.</p>
+
+              <div class="fid-field">
+                <label for="gain">Points gagnés pour 1 000 FCFA dépensés <span class="tag">RECOMMANDÉ</span></label>
+                <div class="input-unit"><input type="number" id="gain" min="0" value="10"><span>POINTS</span></div>
+              </div>
+              <div class="fid-field">
+                <label for="min-cmd">Montant minimum de commande</label>
+                <div class="input-unit"><input type="number" id="min-cmd" min="0" value="2000"><span>FCFA</span></div>
+              </div>
+              <div class="fid-field">
+                <label for="parrain">Points bonus de parrainage <span class="tag">BONUS</span></label>
+                <div class="input-unit"><input type="number" id="parrain" min="0" value="50"><span>POINTS</span></div>
+              </div>
+              <p class="note">Arrondi automatique à l'entier inférieur appliqué en caisse.</p>
+            </section>
+
+            <!-- Dépense -->
+            <section class="card">
+              <h2 class="card__title">Règles de dépense de points</h2>
+              <p class="card__desc">Modalités d'utilisation des points en réduction sur l'addition.</p>
+
+              <div class="fid-field">
+                <label for="val-pt">Valeur d'un point en FCFA</label>
+                <div class="input-unit"><input type="number" id="val-pt" min="0" value="5"><span>FCFA</span></div>
+              </div>
+              <div class="fid-field">
+                <label for="min-pts">Nombre minimum de points pour réduction</label>
+                <div class="input-unit"><input type="number" id="min-pts" min="0" value="100"><span>POINTS</span></div>
+              </div>
+              <div class="fid-field">
+                <label for="max-pct">Pourcentage max de réduction par commande</label>
+                <div class="input-unit"><input type="number" id="max-pct" min="0" max="100" value="30"><span>%</span></div>
+              </div>
+              <p class="note">Protège la marge du restaurant contre les abus.</p>
+            </section>
+          </fieldset>
+
+          <!-- Aperçu -->
+          <section class="card fid-preview">
+            <div class="fid-preview__head">
+              <div>
+                <h2 class="card__title">Aperçu en direct pour le client</h2>
+                <p class="card__desc">Vérifiez la lisibilité et l'impact de vos règles selon une note moyenne.</p>
+              </div>
+              <span class="badge badge--grey">SIMULATION TEMPS RÉEL</span>
+            </div>
+
+            <div class="fid-preview__grid">
+              <div class="sim">
+                <span class="stat__tag">EXEMPLE COMMANDE</span>
+                <strong>15 000 FCFA</strong>
+                <small>Table 2 personnes (dîner)</small>
+                <p><span>Crédit généré :</span><b id="sim-credit">+150 pts</b></p>
+              </div>
+              <div class="sim">
+                <span class="stat__tag">UTILISATION POINTS</span>
+                <strong>500 pts cumulés</strong>
+                <small>Solde du client</small>
+                <p><span>Déduction immédiate :</span><b id="sim-deduc">-2 500 FCFA</b></p>
+              </div>
+              <div class="sim">
+                <span class="stat__tag">ADDITION FINALE</span>
+                <strong><span id="sim-final">12 500 FCFA</span> <s>15 000 F</s></strong>
+                <small>Reste à régler</small>
+                <p><span>Taux remise :</span><b id="sim-taux" class="badge badge--gold">16.7% (Plafond 30%)</b></p>
+              </div>
+            </div>
+          </section>
+
+          <footer class="fid-foot">
+            <small>Dernière mise à jour : 14 mai par Eloisha (Administratrice)</small>
+            <div>
+              <button type="button" id="btn-reset" class="link-gold">Rétablir les valeurs par défaut</button>
+              <button type="submit" class="btn btn--dark">Enregistrer les paramètres</button>
+            </div>
+          </footer>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" hidden>
+    <div>
+      <strong>Paramètres enregistrés avec succès</strong>
+      <small>Les nouvelles règles de calcul sont appliquées immédiatement sur l'ensemble des caisses.</small>
+    </div>
+    <button type="button" id="toast-close" aria-label="Fermer">×</button>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const defauts = { gain: 10, 'min-cmd': 2000, parrain: 50, 'val-pt': 5, 'min-pts': 100, 'max-pct': 30 };
+    const fmt = (n) => Math.round(n).toLocaleString('fr-FR');
+
+    // Simulation : commande de 15 000 FCFA, client avec 500 points
+    const COMMANDE = 15000, SOLDE = 500;
+
+    function simuler() {
+      const gain = +$('gain').value || 0;
+      const minCmd = +$('min-cmd').value || 0;
+      const valPt = +$('val-pt').value || 0;
+      const minPts = +$('min-pts').value || 0;
+      const maxPct = +$('max-pct').value || 0;
+
+      // Stats du haut
+      $('st-gain').textContent = gain;
+      $('st-gain-sub').textContent = gain > 0 ? 'Soit 1 point / ' + fmt(1000 / gain) + ' FCFA' : 'Aucun gain';
+      $('st-val').textContent = valPt;
+
+      // Crédit généré (arrondi inférieur, seulement si la commande atteint le minimum)
+      const credit = COMMANDE >= minCmd ? Math.floor((COMMANDE / 1000) * gain) : 0;
+      $('sim-credit').textContent = '+' + credit + ' pts';
+
+      // Déduction : points utilisables, limitée par le plafond en %
+      const plafond = COMMANDE * maxPct / 100;
+      const deduc = SOLDE >= minPts ? Math.min(SOLDE * valPt, plafond) : 0;
+      $('sim-deduc').textContent = '-' + fmt(deduc) + ' FCFA';
+      $('sim-final').textContent = fmt(COMMANDE - deduc) + ' FCFA';
+      const taux = (deduc / COMMANDE * 100).toFixed(1);
+      $('sim-taux').textContent = taux + '% (Plafond ' + maxPct + '%)';
+    }
+
+    document.querySelectorAll('.input-unit input').forEach((i) => i.addEventListener('input', simuler));
+
+    // Interrupteur du programme
+    $('prog-actif').addEventListener('change', (e) => {
+      const actif = e.target.checked;
+      $('regles').disabled = !actif;
+      $('prog-etat').textContent = actif ? 'ACTIF' : 'INACTIF';
+      $('prog-etat').className = 'badge ' + (actif ? 'badge--gold' : 'badge--grey');
+    });
+
+    // Rétablir les valeurs par défaut
+    $('btn-reset').addEventListener('click', () => {
+      Object.entries(defauts).forEach(([id, v]) => ($(id).value = v));
+      simuler();
+    });
+
+    // Enregistrer (à brancher sur l'API plus tard)
+    let timer;
+    $('form-fid').addEventListener('submit', (e) => {
+      e.preventDefault();
+      $('toast').hidden = false;
+      clearTimeout(timer);
+      timer = setTimeout(() => ($('toast').hidden = true), 4000);
+    });
+    $('toast-close').addEventListener('click', () => ($('toast').hidden = true));
+
+    simuler();
+  </script>
+</body>
+</html>
