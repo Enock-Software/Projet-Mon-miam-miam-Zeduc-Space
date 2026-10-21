@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Gestion des comptes employés Mon Manman">
+  <title>Comptes employés · Mon Manman</title>
+
+  <link rel="stylesheet" href="../employe.css">
+</head>
+
+<body>
+  <div class="app-shell">
+
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">MM</div>
+        <div class="brand-name">MON MANMAN</div>
+        <div class="brand-subtitle">ESPACE ADMINISTRATEUR</div>
+      </div>
+
+      <nav class="navigation">
+        <a href="#" data-page="Tableau de bord">
+          ▦ <span>Tableau de bord</span>
+        </a>
+
+        <a href="#" class="active" data-page="Comptes employés">
+          ▣ <span>Comptes employés</span>
+        </a>
+
+        <a href="#" data-page="Supervision">
+          ⌁ <span>Supervision</span>
+        </a>
+
+        <a href="#" data-page="Paramètres de fidélité">
+          ◇ <span>Paramètres de fidélité</span>
+        </a>
+
+        <a href="#" data-page="Profil">
+          ♙ <span>Profil</span>
+        </a>
+      </nav>
+
+      <button class="logout" id="logoutButton">
+        ↪ &nbsp; SE DÉCONNECTER
+      </button>
+    </aside>
+
+    <main class="main-content">
+
+      <header class="topbar">
+        <button class="mobile-menu" id="menuButton">
+          ☰
+        </button>
+
+        <div class="welcome">
+          <small>BIENVENUE !!!!</small>
+          <strong>Eloisha</strong>
+        </div>
+
+        <div class="account">
+          <button class="bell" id="bellButton">♟</button>
+
+          <div class="account-separator"></div>
+
+          <div class="user-text">
+            <strong>Eloisha</strong>
+            <small>Administratrice</small>
+          </div>
+
+          <div class="avatar">E</div>
+        </div>
+      </header>
+
+      <div class="page">
+
+        <section class="page-header">
+          <div>
+            <div class="eyebrow">
+              ● PERSONNEL &amp; PERMISSIONS
+            </div>
+
+            <h1>Comptes employés</h1>
+
+            <p>
+              Créez, modifiez et désactivez les comptes du personnel
+              du restaurant avec affectation des privilèges d'accès.
+            </p>
+          </div>
+
+          <button class="create-button" id="createButton">
+            ＋ Créer un employé
+          </button>
+        </section>
+
+        <section class="stats-grid">
+
+          <article class="stat">
+            <span>EFFECTIF ACTIF</span>
+            <strong>18 membres</strong>
+            <b>♙</b>
+          </article>
+
+          <article class="stat">
+            <span>EN CUISINE</span>
+            <strong>7 brigades</strong>
+            <b>♨</b>
+          </article>
+
+          <article class="stat">
+            <span>CAISSE &amp; COMPTOIR</span>
+            <strong>6 opérateurs</strong>
+            <b>▣</b>
+          </article>
+
+          <article class="stat">
+            <span>CONNEXIONS DU JOUR</span>
+            <strong>100 % actif</strong>
+            <b>♢</b>
+          </article>
+
+        </section>
+
+        <section class="workspace">
+
+          <div class="employees-card">
+
+            <div class="toolbar">
+              <label class="search">
+                <span>⌕</span>
+
+                <input
+                  id="searchInput"
+                  type="search"
+                  placeholder="Rechercher par nom ou courriel..."
+                >
+              </label>
+
+              <label class="role-filter">
+                Rôle :
+
+                <select id="roleFilter">
+                  <option value="all">Tous les postes</option>
+                  <option value="Caissier">Caissier</option>
+                  <option value="Cuisine">Cuisine</option>
+                  <option value="Manager">Manager</option>
+                </select>
+              </label>
+
+              <button class="filter-button" id="filterButton">
+                ☷ FILTRES
+              </button>
+            </div>
+
+            <div class="table-head">
+              <span>EMPLOYÉ</span>
+              <span>RÔLE</span>
+              <span>DERNIÈRE ACTIVITÉ</span>
+              <span>ACTIONS</span>
+            </div>
+
+            <div id="employeeList"></div>
+
+          </div>
+
+          <aside class="activity-card">
+
+            <div class="activity-title">
+              <strong>● Sommaire &amp; Activité</strong>
+              <span>EN DIRECT</span>
+            </div>
+
+            <div class="activity-summary">
+              <p>
+                Commandes du jour
+                <b>128 commandes</b>
+              </p>
+
+              <p>
+                CA ce mois
+                <b>1 598 000 FCFA</b>
+              </p>
+
+              <p>
+                SERVICE DÉJEUNER
+                <b class="live-text">• En cours</b>
+              </p>
+            </div>
+
+            <div class="issues">
+
+              <div class="issues-head">
+                <strong>RÉCLAMATIONS RÉCENTES</strong>
+                <em>3 prioritaires</em>
+              </div>
+
+              <div class="issue">
+                <b>Commande n°1042</b>
+                <span>Retard de livraison</span>
+                <i>En attente</i>
+              </div>
+
+              <div class="issue">
+                <b>Commande n°1038</b>
+                <span>Plat servi froid</span>
+                <i>En attente</i>
+              </div>
+
+              <div class="issue">
+                <b>Commande n°1031</b>
+                <span>Erreur de montant</span>
+                <i>En attente</i>
+              </div>
+
+            </div>
+
+            <a class="supervision-link" href="#">
+              Voir la supervision →
+            </a>
+
+            <div class="manager">
+              <div class="manager-avatar">MK</div>
+
+              <div>
+                <b>Mamadou Koné</b>
+                <span>
+                  Chef de rang • Terrasse &amp;  
+
+                  Salon
+                </span>
+              </div>
+
+              <em>ACTIF</em>
+            </div>
+
+          </aside>
+
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <div class="modal" id="employeeModal" aria-hidden="true">
+    <div class="modal-box">
+
+      <button class="modal-close" id="modalClose">
+        ×
+      </button>
+
+      <h2>Créer un employé</h2>
+
+      <p>
+        Ajoutez un nouveau membre à l'équipe.
+      </p>
+
+      <form id="employeeForm">
+
+        <label>
+          Nom complet
+
+          <input
+            id="newName"
+            required
+            placeholder="Ex. Awa Diop"
+          >
+        </label>
+
+        <label>
+          Adresse e-mail
+
+          <input
+            id="newEmail"
+            type="email"
+            required
+            placeholder="awa@exemple.com"
+          >
+        </label>
+
+        <label>
+          Rôle
+
+          <select id="newRole">
+            <option>Caissier</option>
+            <option>Cuisine</option>
+            <option>Manager</option>
+          </select>
+        </label>
+
+        <button class="submit-button">
+          Ajouter l'employé
+        </button>
+
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="../employe.js"></script>
+</body>
+</html>
