@@ -1,0 +1,15 @@
+/* Page « E-mail envoyé » : à charger après forgotten-password.css */
+
+.auth-form__tag--icon { display: flex; align-items: center; gap: 7px; }
+
+/* Halo doré en bas à gauche de la bannière, comme sur Figma */
+.auth-container--email-sent .auth-banner__overlay--radial {
+  background: radial-gradient(circle at 18% 82%, rgba(150, 125, 85, 0.55) 0%, rgba(60, 45, 28, 0.3) 35%, #000000 65%);
+}
+
+/* Texte blanc sur le bouton doré, gris sur le bouton contour */
+.auth-container--email-sent .btn-submit { color: #ffffff; text-decoration: none; }
+.auth-container--email-sent .btn-outline-white { color: #777777; }
+.auth-container--email-sent .btn-outline-white:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.auth-container--email-sent .auth-form__back { color: #555555; }

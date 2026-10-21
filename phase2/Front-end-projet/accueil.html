@@ -22,11 +22,11 @@
       </div>
       <nav class="nav-links">
         <a href="#" class="active">Accueil</a>
-        <a href="#">Menu</a>
-        <a href="#">About</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
       </nav>
       <div class="nav-actions">
-        <a href=".html">
+        <a href="connexion.html">
           <button class="btn btn-black">Commander</button>
         </a>
         <a href="connexion.html">
@@ -61,7 +61,9 @@
             <h2 class="featured-title">Poulet DG</h2>
             <p class="featured-subtitle">Riz, plantain mûr, légumes de saison</p>
             <div class="featured-price">2000 F</div>
-            <button class="btn-add">+ Ajouter</button>
+            <a href="connexion.html">
+              <button class="btn-add">+ Ajouter</button>
+            </a>
           </div>
         </div>
         
@@ -69,10 +71,10 @@
     </section>
 
     <!-- Menu du Jour -->
-    <section class="menu-section">
+    <section class="menu-section" id="menu">
       <div class="section-header">
         <div>
-          <div class="section-tag-sall">
+          <div class="section-tag">
             <span class="dash"></span> MENU DU JOUR <span class="dash"></span>
           </div>
           <h2 class="section-title">Aujourd'hui au menu</h2>
@@ -127,7 +129,7 @@
     </section>
 
     <!-- Section Promotions -->
-    <section class="promo-section">
+    <section class="promo-section" id="about">
       <div class="section-header center-header">
         <div>
           <div class="section-tag-small center">
@@ -163,7 +165,7 @@
     </section>
 
     <!-- Section Événements -->
-    <section class="events-section">
+    <section class="events-section" id="about">
       <div class="section-tag-small">
         <span class="dash"></span> ÉVÉNEMENTS <span class="dash"></span>
       </div>
@@ -220,6 +222,31 @@
      
     </footer>
   </div>
+
+  <script>
+  const liens = document.querySelectorAll('.nav-links a');
+  const sections = ['menu', 'about'].map((id) => document.getElementById(id));
+
+  function activer(lien) {
+    liens.forEach((l) => l.classList.remove('active'));
+    lien.classList.add('active');
+  }
+
+  // Au clic : la barre passe tout de suite sur le lien cliqué
+  liens.forEach((l) => l.addEventListener('click', () => activer(l)));
+
+  // Au défilement : la barre suit la section visible
+  window.addEventListener('scroll', () => {
+    let index = 0; // 0 = Accueil
+    sections.forEach((s, i) => {
+      if (s && s.getBoundingClientRect().top <= 120) index = i + 1;
+    });
+    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2) {
+      index = sections.length; // tout en bas : dernier lien
+    }
+    activer(liens[index]);
+  });
+</script>
 
 </body>
 </html>
