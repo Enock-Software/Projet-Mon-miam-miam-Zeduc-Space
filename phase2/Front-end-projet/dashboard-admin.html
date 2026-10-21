@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tableau de bord admin - Mon Miam Miam</title>
+  <link rel="stylesheet" href="Styles/dashboard.css">
+  <link rel="stylesheet" href="Styles/profil.css">
+  <link rel="stylesheet" href="Styles/dashboard-admin.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="app-layout">
+    <!-- Sidebar admin -->
+    <aside class="sidebar">
+      <div>
+        <a href="accueil.html" class="sidebar__brand"><img src="Assets/Logo.png" alt="" class="brand-logo"> <span>Mon <span class="highlight">Miam</span> Miam</span></a>
+        <div class="sidebar__tag">ESPACE ADMINISTRATEUR</div>
+
+        <nav class="sidebar__nav">
+          <a href="dashboard-admin.html" class="sidebar__link sidebar__link--active" aria-current="page">Tableau de bord</a>
+          <a href="#" class="sidebar__link">Comptes employés</a>
+          <a href="#" class="sidebar__link">Supervision</a>
+          <a href="parametres-fidelite.html" class="sidebar__link">Paramètres de fidélité</a>
+          <a href="profil.html" class="sidebar__link">Profil</a>
+        </nav>
+      </div>
+
+      <img src="Assets/floral.png" alt="" class="sidebar__floral">
+      <a href="connexion.html" class="sidebar__logout">Se déconnecter</a>
+    </aside>
+
+    <div class="content-col">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div>
+          <div class="topbar__hello">BIENVENUE !!!!</div>
+          <div class="topbar__name">Eloisha</div>
+        </div>
+        <div class="topbar__right">
+          <button type="button" class="topbar__bell" aria-label="Notifications"></button>
+          <a href="profil.html" class="topbar__user topbar__user--link">
+            <span class="avatar avatar--sm" aria-hidden="true">E</span>
+            <span><strong>Eloisha</strong><small>Administratrice</small></span>
+          </a>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <div class="adm-head">
+          <header class="page-header">
+            <div class="page-header__tag">SYNTHÈSE EXÉCUTIVE</div>
+            <h1 class="page-header__title">Tableau de bord</h1>
+            <p class="page-header__subtitle">Vue globale de l'activité du restaurant</p>
+          </header>
+          <div class="adm-head__actions">
+            <span class="badge badge--grey adm-service">Service Déjeuner en cours</span>
+            <button type="button" id="btn-rapport" class="btn btn--dark">Rapport journalier</button>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <section class="adm-stats">
+          <div class="card adm-stat">
+            <span class="stat__tag">COMMANDES</span>
+            <strong class="adm-stat__value">128</strong>
+            <div class="adm-stat__foot"><small>aujourd'hui</small><span class="badge badge--gold">↗ +14.2%</span></div>
+          </div>
+          <div class="card adm-stat">
+            <span class="stat__tag">CHIFFRE D'AFFAIRES</span>
+            <strong class="adm-stat__value">1 598 000</strong>
+            <div class="adm-stat__foot"><small>FCFA, ce mois</small><span class="badge badge--gold">Objectif 88%</span></div>
+          </div>
+          <div class="card adm-stat">
+            <span class="stat__tag">EMPLOYÉS ACTIFS</span>
+            <strong class="adm-stat__value">9</strong>
+            <div class="adm-stat__foot"><small>Comptes actifs</small><span class="badge badge--grey">6 en poste</span></div>
+          </div>
+        </section>
+
+        <!-- Réclamations + flux -->
+        <section class="adm-grid">
+          <div class="card">
+            <div class="adm-card-head">
+              <div>
+                <h2 class="card__title">Réclamations récentes</h2>
+                <p class="card__desc">Tickets prioritaires nécessitant attention</p>
+              </div>
+              <span class="count">3</span>
+            </div>
+
+            <ul class="adm-recl">
+              <li>
+                <div><strong>Commande n°1042</strong><small>Retard de livraison</small></div>
+                <span class="badge badge--gold">En attente</span>
+              </li>
+              <li>
+                <div><strong>Commande n°1038</strong><small>Plat servi froid</small></div>
+                <span class="badge badge--gold">En attente</span>
+              </li>
+              <li>
+                <div><strong>Commande n°1031</strong><small>Erreur de montant</small></div>
+                <span class="badge badge--gold">En attente</span>
+              </li>
+            </ul>
+
+            <div class="adm-card-foot">
+              <a href="#" class="link-gold">Voir la supervision &rarr;</a>
+              <small>Mise à jour il y a 3 min</small>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="adm-card-head">
+              <div>
+                <h2 class="card__title">Flux des commandes en salle</h2>
+                <p class="card__desc">Activité du service en direct</p>
+              </div>
+              <div class="tabs" role="tablist" aria-label="Filtrer les commandes">
+                <button type="button" class="tab tab--active" data-filtre="tous" role="tab" aria-selected="true">Tous</button>
+                <button type="button" class="tab" data-filtre="cuisine" role="tab" aria-selected="false">En préparation</button>
+                <button type="button" class="tab" data-filtre="pret" role="tab" aria-selected="false">Prêtes</button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="adm-table">
+                <thead>
+                  <tr><th>ID COMMANDE</th><th>TABLE / CLIENT</th><th>HEURE</th><th>MONTANT</th><th>STATUT</th></tr>
+                </thead>
+                <tbody>
+                  <tr data-statut="cuisine">
+                    <td><strong>#CMD-1048</strong></td>
+                    <td>Table 04 <small>(VIP Salon)</small></td>
+                    <td>12:44</td>
+                    <td><strong>34 500 FCFA</strong></td>
+                    <td><span class="badge badge--gold">En cuisine</span></td>
+                  </tr>
+                  <tr data-statut="pret">
+                    <td><strong>#CMD-1047</strong></td>
+                    <td>Table 11 <small>(Terrasse)</small></td>
+                    <td>12:38</td>
+                    <td><strong>18 000 FCFA</strong></td>
+                    <td><span class="badge badge--gold">Prêt à servir</span></td>
+                  </tr>
+                  <tr data-statut="servie">
+                    <td><strong>#CMD-1046</strong></td>
+                    <td>À emporter <small>(M. Diallo)</small></td>
+                    <td>12:30</td>
+                    <td><strong>22 500 FCFA</strong></td>
+                    <td><span class="badge badge--grey">Servie</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bas de page -->
+        <section class="adm-bottom">
+          <div class="card adm-chef">
+            <span class="adm-chef__icon" aria-hidden="true">🍴</span>
+            <div>
+              <span class="stat__tag">CHEF DE RANG ACTIF</span>
+              <strong>Mamadou Koné</strong>
+              <small>Zone Terrasse &amp; Salons</small>
+            </div>
+            <span class="dot" aria-label="En ligne"></span>
+          </div>
+
+          <div class="card adm-sync">
+            <div>
+              <span class="stat__tag">SUPERVISION VISUELLE</span>
+              <strong>Système synchronisé</strong>
+              <small>Conforme aux spécifications</small>
+            </div>
+            <span class="adm-sync__ok" aria-hidden="true">✓</span>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // Filtre du flux des commandes (Tous / En préparation / Prêtes)
+    const onglets = document.querySelectorAll('.tab');
+    const lignes = document.querySelectorAll('.adm-table tbody tr');
+
+    onglets.forEach((onglet) => {
+      onglet.addEventListener('click', () => {
+        onglets.forEach((o) => {
+          o.classList.remove('tab--active');
+          o.setAttribute('aria-selected', 'false');
+        });
+        onglet.classList.add('tab--active');
+        onglet.setAttribute('aria-selected', 'true');
+
+        const filtre = onglet.dataset.filtre;
+        lignes.forEach((l) => {
+          l.hidden = filtre !== 'tous' && l.dataset.statut !== filtre;
+        });
+      });
+    });
+
+    // Rapport journalier : impression / export PDF du navigateur
+    document.getElementById('btn-rapport').addEventListener('click', () => window.print());
+  </script>
+</body>
+</html>
