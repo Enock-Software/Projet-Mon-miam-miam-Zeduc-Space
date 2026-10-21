@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Commandes - Mon Miam Miam</title>
+  <link rel="stylesheet" href="styles/commandes.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div>
+        <div class="sidebar__brand"><img src="Assets/Logo.png" alt="" class="brand-logo"> <span>Mon <span class="highlight">Miam</span> Miam</span></div>
+        <div class="sidebar__tag">ESPACE EMPLOYÉ</div>
+        
+        <nav class="sidebar__nav">
+          <a href="dashboard.html" class="sidebar__link">Tableau de bord</a>
+          <a href="commandes.html" class="sidebar__link sidebar__link--active">Commandes</a>
+          <a href="gestion-menu.html" class="sidebar__link">Gestion du menu</a>
+          <a href="reclamations.html" class="sidebar__link">Réclamations</a>
+          <a href="statistiques.html" class="sidebar__link">Statistiques</a>
+          
+          <div class="sidebar__group">
+            <a href="profil.html" class="sidebar__link">Profil</a>
+            <a href="connexion.html" class="sidebar__link sidebar__link--gold">Déconnexion</a>
+          </div>
+        </nav>
+      </div>
+
+      <img src="Assets/floral.png" alt="Motif floral" class="sidebar__floral">
+      <div class="sidebar__profile">
+        <span class="sidebar__profile-icon" aria-hidden="true"></span>
+        <span><strong>Awa</strong><small>Employé</small></span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="page-header">
+        <h1 class="page-header__title">Commandes</h1>
+        <p class="page-header__subtitle">Filtrez par statut, cliquez pour le détail.</p>
+      </header>
+
+      <!-- Filter Buttons -->
+      <div class="filter-bar">
+        <button class="filter-btn filter-btn--active">Toutes</button>
+        <button class="filter-btn">En attente <span aria-hidden="true">◷</span></button>
+        <button class="filter-btn">Validée <span aria-hidden="true">✓</span></button>
+        <button class="filter-btn">Servie <span aria-hidden="true">⌄</span></button>
+        <button class="filter-btn">Annulée <span aria-hidden="true">▣</span></button>
+      </div>
+
+      <!-- Orders Table -->
+      <div class="table-container">
+        <table class="orders-table">
+          <thead>
+            <tr>
+              <th>N °</th>
+              <th>ÉTUDIANT</th>
+              <th>ARTICLES</th>
+              <th>MONTANT</th>
+              <th>HEURE</th>
+              <th>STATUT</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>n° 207</strong></td>
+              <td>Farida SANKE-NKWEA</td>
+              <td>Jus de bissap</td>
+              <td>800 F</td>
+              <td class="time">23:09</td>
+              <td><span class="badge badge--pending">En attente</span></td>
+            </tr>
+            <tr>
+              <td><strong>n° 206</strong></td>
+              <td>Farida SANKE-NKWEA</td>
+              <td>Jus de bissap</td>
+              <td>800 F</td>
+              <td class="time">23:09</td>
+              <td><span class="badge badge--pending">En attente</span></td>
+            </tr>
+            <tr>
+              <td><strong>n° 205</strong></td>
+              <td>Jean</td>
+              <td>Beignets + jus</td>
+              <td>1 800 F</td>
+              <td class="time">14:18</td>
+              <td><span class="badge badge--canceled">Annulée</span></td>
+            </tr>
+            <tr>
+              <td><strong>n° 204</strong></td>
+              <td>Sandrine</td>
+              <td>Poulet DG x 2</td>
+              <td>4 300 F</td>
+              <td class="time">13:18</td>
+              <td><span class="badge badge--served">Servie</span></td>
+            </tr>
+            <tr>
+              <td><strong>n° 203</strong></td>
+              <td>Patrick</td>
+              <td>Riz jazé</td>
+              <td>3 000 F</td>
+              <td class="time">11:18</td>
+              <td><span class="badge badge--validated">Validée</span></td>
+            </tr>
+            <tr>
+              <td><strong>n° 202</strong></td>
+              <td>Athena</td>
+              <td>Jus de bissap</td>
+              <td>800 F</td>
+              <td class="time">15:18</td>
+              <td><span class="badge badge--canceled">Annulée</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Order Detail Card -->
+      <div class="order-detail-card">
+        <div class="order-detail-card__header">
+          <h2 class="order-detail-card__title">Commande n°207 &bull; Farida SANKE-NKWEA</h2>
+          <span class="badge badge--pending">En attente</span>
+        </div>
+
+        <div class="order-detail-card__item">
+          <span>Jus de bissap x 1</span>
+          <strong>800 F</strong>
+        </div>
+
+        <div class="order-detail-card__footer">
+          <div class="action-buttons">
+            <button class="btn btn--black">Accepter la commande</button>
+            <button class="btn btn--gold-light">Valider &ndash; commande servie</button>
+            <button class="btn btn--outline-red">Annuler</button>
+          </div>
+          <div class="total-price">Total : 800 F</div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="Scripts/store.js"></script>
+<script src="Scripts/auth.js"></script>
+<script src="Scripts/layout.js"></script>
+
+</body>
+</html>

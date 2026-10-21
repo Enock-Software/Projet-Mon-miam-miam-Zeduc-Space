@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inscription - Mon Miam Miam</title>
+  <link rel="stylesheet" href="styles/Authentification.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="auth-container auth-container--reverse">
+    <!-- Formulaire Inscription Gauche -->
+    <div class="auth-form">
+      <div class="auth-form__header">
+        <div class="auth-form__tag"><span class="dash"></span> INSCRIPTION <span class="dash"></span></div>
+        <h1 class="auth-form__title">Créer un compte</h1>
+        <p class="auth-form__subtitle">Rejoignez la table du ZeDuc@Space en quelques secondes.</p>
+      </div>
+
+      <form>
+        <div class="form-group">
+          <label class="form-label">JE SUIS</label>
+          <div class="form-toggle">
+            <button type="button" class="form-toggle__btn form-toggle__btn--active">Étudiant</button>
+            <button type="button" class="form-toggle__btn">Personnel</button>
+          </div>
+        </div>
+
+        <div class="form-group--row">
+          <div class="form-group">
+            <label class="form-label">PRÉNOM</label>
+            <input type="text" class="form-input" value="Enock">
+          </div>
+          <div class="form-group">
+            <label class="form-label">NOM</label>
+            <input type="text" class="form-input" value="Mabounda">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">ADRESSE E-MAIL</label>
+          <input type="email" class="form-input" placeholder="prenom.nom@ucac-icam.com">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">TÉLÉPHONE</label>
+          <input type="tel" class="form-input" placeholder="+237 6** ** ** **">
+        </div>
+
+        <div class="form-group--row">
+          <div class="form-group">
+            <label class="form-label">MOT DE PASSE</label>
+            <input type="password" class="form-input" value="••••••••">
+          </div>
+          <div class="form-group">
+            <label class="form-label">CONFIRMER</label>
+            <input type="password" class="form-input" value="••••••••">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">CODE DE PARRAINAGE <span class="form-label--optional">(facultatif)</span></label>
+          <input type="text" class="form-input" placeholder="MIAM-XXXX">
+        </div>
+
+        <label class="form-checkbox">
+          <input type="checkbox">
+          J'accepte les conditions d'utilisation de Mon Miam Miam
+        </label>
+
+        <button type="submit" class="btn-submit">Créer mon compte</button>
+        <button type="button" class="btn-google">S'inscrire avec Google</button>
+      </form>
+
+      <div class="auth-form__footer">
+        Déjà un compte? <a href="connexion.html">Se connecter</a>
+      </div>
+    </div>
+
+    <!-- Bannière Visuelle Droite -->
+    <div class="auth-banner">
+      <div class="auth-banner__overlay"></div>
+      <img src="Assets/floral.png" alt="Motif floral" class="auth-banner__floral">
+      
+
+      <div class="auth-banner__brand auth-banner__brand--right">
+        <img src="Assets/Logo.png" alt="" class="brand-logo">
+        <span>Mon <span class="highlight">Miam</span> Miam</span>
+      </div>
+
+      <div class="auth-banner__content" style="text-align: left; padding-left: 0; padding-right: 40px;">
+        <div class="auth-banner__tag">BIENVENUE</div>
+        <h2 class="auth-banner__title">Une place vous<br>est <em>réservée.</em></h2>
+        <ul class="auth-banner__bullets">
+          <li><span>★</span> Commandez en ligne, sans attente</li>
+          <li><span>★</span> 15 points = 1000F offerts</li>
+          <li><span>★</span> Parrainez vos amis, gagnez des bonus</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <script src="Scripts/store.js"></script>
+<script src="Scripts/auth.js"></script>
+<script src="Scripts/layout.js"></script>
+<script src="Scripts/connexion.js"></script>
+
+</body>
+</html>
