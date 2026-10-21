@@ -1,0 +1,158 @@
+/* Entrée de la page (fondu + petite montée)  */
+main {
+  animation: entree .6s ease backwards;
+  transition: opacity .25s ease, translate .25s ease;   /* sert à la sortie de page */
+}
+@keyframes entree {
+  from { opacity: 0; translate: 0 1rem; }
+}
+/* Sortie de page : ajoutée par script.js quand on clique sur un lien */
+body.sortie main { opacity: 0; translate: 0 -.5rem; }
+
+/* ---------- 2. Apparition au défilement ----------
+   Les éléments ont la classe .reveal (ajoutée par script.js).
+   Ils restent visibles si le JavaScript ne marche pas (classe .js absente). */
+.js .reveal { opacity: 0; }
+.js .reveal.is-visible {
+  animation: apparait .6s ease both;
+  animation-delay: calc(var(--i, 0) * 90ms);   /* décalage entre éléments voisins */
+}
+@keyframes apparait {
+  from { opacity: 0; translate: 0 1.6rem; }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+/* les cartes se soulèvent au survol */
+.card, .promo, .points, .rules, .gain, .code-card,
+.item, .summary, .recap, .plat, .order, .referral {
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.card:hover, .promo:hover, .points:hover, .rules:hover, .gain:hover, .code-card:hover,
+.item:hover, .summary:hover, .recap:hover, .plat:hover, .order:hover, .referral:hover {
+  transform: translateY(-.35rem);
+  box-shadow: 0 .7rem 1.5rem rgba(0, 0, 0, .2);
+}
+
+/* les photos zoom au survol  */
+.plat__img { transition: transform .5s ease; }
+.plat:hover .plat__img { transform: scale(1.12); }   /* 1.12 = +12 % (le cadre coupe ce qui dépasse) */
+
+.dish__img { transition: filter .4s ease; }
+.dish:hover .dish__img { filter: brightness(1.2) saturate(1.15); }
+
+/*Menu de gauche*/
+.nav a, .nav__link { transition: background-color .25s ease, transform .25s ease; }
+.nav a:not(.is-active):hover, .nav__link:not(.is-active):hover { transform: translateX(.5rem); }
+
+.logo img, .logo__badge { transition: transform .5s ease; }
+.logo:hover img, .logo:hover .logo__badge { transform: rotate(-10deg) scale(1.12); }
+
+/*Les boutons montent au survol et s'enfoncent au clic */
+.pill, .btn, .tab, .opt, .pill-btn, .qty button {
+  transition: transform .2s ease, background-color .25s ease, filter .25s ease;
+}
+.pill:hover, .btn:hover, .tab:hover, .opt:hover, .pill-btn:hover, .qty button:hover {
+  transform: translateY(-.2rem);
+}
+.pill:active, .btn:active, .tab:active, .opt:active, .pill-btn:active, .qty button:active {
+  transform: scale(.95);
+}
+
+/* la ligne des tableaux survolée s'éclaire */
+tbody tr { transition: background-color .25s ease; }
+tbody tr:hover { background-color: rgba(205, 187, 150, .22); }
+
+/*champ doré quand on écrit dedans */
+.input { transition: border-color .25s ease, box-shadow .25s ease; }
+.input:focus { border-color: var(--or); box-shadow: 0 0 0 .25rem rgba(169, 124, 47, .22); }
+
+/* les barres de progression se remplissent*/
+.bar span, .progress span { animation: remplir 1.4s ease-out .4s both; }
+@keyframes remplir { from { width: 0; } }
+
+/* le bouton "En attente" a de légère pulsation */
+.status--attente, .badge--attente, .done .badge { animation: pouls 2.4s ease-in-out infinite; }
+@keyframes pouls {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(184, 154, 46, .45); }
+  50%      { box-shadow: 0 0 0 .5rem rgba(184, 154, 46, 0); }
+}
+
+/*Respect des personnes qui désactivent les animations */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .reveal { opacity: 1; }
+}
+
+/* Pastille numérique sur le lien Panier */
+.cart-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--or, #a97c2f);
+  color: #000;
+  font-weight: bold;
+  font-size: 10px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  margin-left: 6px;
+  transform: scale(0);
+  transition: transform 0.2s ease;
+  vertical-align: middle;
+}
+
+.cart-badge.is-active {
+  transform: scale(1);
+}
+
+/* Animation Rebond de la pastille */
+@keyframes bounceBadge {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.4); }
+  100% { transform: scale(1); }
+}
+
+.cart-badge.bounce {
+  animation: bounceBadge 0.35s ease-in-out;
+}
+
+/* Bouton "+" d'ajout rapide sur chaque carte */
+.add-to-cart-btn {
+  background: var(--or, #a97c2f);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-left: auto;
+  align-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.add-to-cart-btn:hover {
+  background: var(--beige, #e6d3a3);
+  color: #000;
+  transform: scale(1.15);
+}
+
+/* Bille volante (Envol vers le panier) */
+.flying-particle {
+  position: fixed;
+  width: 14px;
+  height: 14px;
+  background-color: var(--or, #a97c2f);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  box-shadow: 0 0 8px rgba(169, 124, 47, 0.6);
+  transition: left 0.6s cubic-bezier(0.18, 0.89, 0.32, 1.28),
+              top 0.6s cubic-bezier(0.18, 0.89, 0.32, 1.28),
+              transform 0.6s ease,
+              opacity 0.6s ease;
+}
