@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>E-mail envoyé - Mon Miam Miam</title>
   <link rel="stylesheet" href="Styles/forgotten-password.css">
+  <link rel="stylesheet" href="Styles/email-sent.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -31,7 +32,9 @@
     <!-- Message de Confirmation Droite -->
     <div class="auth-form">
       <div class="auth-form__header" style="text-align: left;">
-        <div class="auth-form__tag">E-MAIL ENVOYÉ</div>
+        <div class="auth-form__tag auth-form__tag--icon">E-MAIL ENVOYÉ
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#917333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M5 3 2 6M22 6l-3-3M6.4 18.7 4 21M17.6 18.7 20 21"/></svg>
+        </div>
         <h1 class="auth-form__title" style="font-size: 24px; line-height: 1.2;">Consultez votre boîte mail</h1>
         <p class="auth-form__subtitle" style="margin-top: 10px; line-height: 1.5;">
           Si un compte correspond à cette adresse, un lien de réinitialisation vient d'être envoyé. Il est valable <strong>5 minutes</strong> et utilisable une seule fois.
@@ -51,5 +54,24 @@
     </div>
   </div>
 
+  <script>
+    // « Renvoyer le lien » : simulation, avec un délai de 30 s avant un nouvel envoi
+    const btnRenvoi = document.querySelector('.btn-outline-white');
+    btnRenvoi.addEventListener('click', () => {
+      let reste = 30;
+      btnRenvoi.disabled = true;
+      btnRenvoi.textContent = `Renvoyé · réessayer dans ${reste} s`;
+      const minuteur = setInterval(() => {
+        reste--;
+        if (reste <= 0) {
+          clearInterval(minuteur);
+          btnRenvoi.disabled = false;
+          btnRenvoi.textContent = 'Renvoyer le lien';
+        } else {
+          btnRenvoi.textContent = `Renvoyé · réessayer dans ${reste} s`;
+        }
+      }, 1000);
+    });
+  </script>
 </body>
 </html>
