@@ -1,21 +1,19 @@
 # Maquettes Mon Miam Miam
 
-Lien Figma (consultation) : https://www.figma.com/design/n3gLEnxCVheQScyYJmSnuo/Restaurant-maquette?node-id=0-286&t=biuiE8tgyLr924bZ-1
+Lien Figma (consultation) : https://www.figma.com/design/n3gLEnxCVheQScyYJmSnuo/Restaurant-maquette?node-id=0-286&t=ftymrWatjySBh9kw-1
 
 ## Écrans réalisés
 - 01-connexion
-- 02-inscription EMP
+- 02-inscription
 - 03-mot-de-passe-oublie
 - 04-accueil
-- 05-mot-de-passe-mis-a-jour
-- 06-e-mail-envoye
-- 07-creer-un-nouveau-mot-de-passe
-- 08-employe-tableau-de-bord
-- 09-inscription-ET
-- 10-commandes-employe
-- 11-gestion-du-menu-employe
-- 12-reclamations-employe
-- 13-statistiques-employe
+- 05-e-mail-envoye
+- 06-creer-un-nouveau-mot-de-passe
+- 07-employe-tableau-de-bord
+- 08-commandes-employe
+- 09-gestion-du-menu-employe
+- 10-reclamations-employe
+- 11-statistiques-employe
 
 ## Charte
-Couleurs : #CFBD97 (doré), #000000 (noir), #FAF8F4 (fond crème)
+Couleurs : #917333 (doré), #000000 (noir), #FAF7F0 (fond crème), #FFFFFF (blanc)
