@@ -8,7 +8,7 @@ use App\Models\Plat;
 class PlatController extends Controller
 {
     // ==========================================
-    // 1. FONCTIONS MÉTIERS SPÉCIFIQUES
+    // FONCTIONS MÉTIERS SPÉCIFIQUES
     // ==========================================
 
     // Récupération des plats disponibles, triés avec le plat du jour en premier
@@ -58,7 +58,7 @@ class PlatController extends Controller
 
 
     // ==========================================
-    // 2. APPLICATION DU CRUD CLASSIQUE
+    // APPLICATION DU CRUD CLASSIQUE
     // ==========================================
 
     // Lister tous les plats (utilisé pour ta route /plats de test)

@@ -2,15 +2,16 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use Illuminate\Http\Request; //Pour récupérer les données saisies par l'utilisateur
 use App\Models\Utilisateur;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 class UtilisateurController extends Controller
 {
     // ==========================================
-    // 1. AUTHENTIFICATION & INSCRIPTION
+    // AUTHENTIFICATION & INSCRIPTION
     // ==========================================
 
     // Authentification ou login
@@ -80,53 +81,121 @@ class UtilisateurController extends Controller
         }
     }
 
-    // Connexion ou Inscription via Google
-    public static function googleRegistrationOrLogin($googleEmail, $googleNom, $role)
+    /**
+     * Fonctions ajoutées pendant l'intégration du Frontend
+     */
+
+    // CONNEXION
+    public function connexion(Request $request)
     {
-        try {
-            $user = Utilisateur::where('email', $googleEmail)->first();
+        $request->validate([
+            'email' => 'required|email',
+            'mot_de_passe' => 'required'
+        ]);
 
-            if ($user) {
-                return $user->toArray();
-            } else {
-                $code_parrainage_final = null;
-                if ($role === 'etudiant') {
-                    do {
-                        $lettres1 = chr(rand(65, 90)) . chr(rand(65, 90)) . chr(rand(65, 90));
-                        $chiffre1 = rand(0, 9);
-                        $lettre2 = chr(rand(65, 90));
-                        $chiffre2 = rand(0, 9);
-                        $codeUnique = $lettres1 . $chiffre1 . $lettre2 . $chiffre2;
+        // Recherche de l'utilisateur par e-mail
+        $user = Utilisateur::where('email', $request->email)->first();
 
-                        $verifyCode = Utilisateur::where('code_parrainage', $codeUnique)->first();
-                    } while ($verifyCode);
-
-                    $code_parrainage_final = $codeUnique;
-                }
-
-                $newUser = Utilisateur::create([
-                    'nom' => $googleNom,
-                    'email' => $googleEmail,
-                    'mot_de_passe' => Hash::make(uniqid()),
-                    'telephone' => '',
-                    'role' => $role,
-                    'statut_compte' => 'actif',
-                    'date_inscription' => now(),
-                    'localisation' => null,
-                    'points_fidelite' => 0,
-                    'code_parrainage' => $code_parrainage_final
-                ]);
-
-                return $newUser ? $newUser->toArray() : false;
+        // Vérification du mot de passe
+        if ($user && Hash::check($request->mot_de_passe, $user->mot_de_passe)) {
+            // Enregistrer la session utilisateur
+            session(['user_id' => $user->id_utilisateur, 'user_nom' => $user->nom, 'user_role' => $user->role]); //On stocke l'id, le nom ainsi que le rôle de l'utilsiateur qui se connecte ici
+            
+            //On redirige selon le rôle présent dans la BDD
+            switch ($user->role) {
+                case 'admin': //A faire plus tard, une fois les deux interfaces terminées
+                case 'gerant'://A faire plus tard, une fois les deux interfaces terminées
+                case 'employe':
+                    return redirect()->route('employe.dashboard')->with('success', 'Bienvenue dans l\'espace staff, ' . $user->nom . ' !');
+                
+                case 'etudiant':
+                default:
+                    return redirect()->route('accueil')->with('success', 'Bienvenue, ' . $user->nom . ' !');
             }
-        } catch (\Exception $e) {
-            return false;
         }
+
+        return back()->with('error', 'Adresse e-mail ou mot de passe incorrect.');
     }
 
+    // INSCRIPTION ET GENERATION DU CODE PARRAINAGE
+    //============================================
+    /**
+     * Génère un code au format : 3 LETTRES + 1 CHIFFRE + 1 LETTRE + 1 CHIFFRE (ex: ABC1D2)
+     */
+    private function genererCodeParrainageFormat()
+    {
+        $lettres = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        $chiffres = '0123456789';
+
+        $p1 = $lettres[rand(0, 25)] . $lettres[rand(0, 25)] . $lettres[rand(0, 25)]; // 3 lettres
+        $p2 = $chiffres[rand(0, 9)];                                                 // 1 chiffre
+        $p3 = $lettres[rand(0, 25)];                                                 // 1 lettre
+        $p4 = $chiffres[rand(0, 9)];                                                 // 1 chiffre
+
+        return $p1 . $p2 . $p3 . $p4;
+    }
+
+    /**
+     * Génère un code unique garanti non présent en BDD
+     */
+    private function genererCodeParrainageUnique()
+    {
+        do {
+            $code = $this->genererCodeParrainageFormat();
+        } while (Utilisateur::where('code_parrainage', $code)->exists());
+
+        return $code;
+    }
+
+    /**
+     * Traitement de l'inscription
+     */
+    public function inscription(Request $request)
+    {
+        $request->validate([
+            'prenom' => 'required|string|max:100',
+            'nom' => 'required|string|max:100',
+            'email' => 'required|email|unique:utilisateur,email',
+            'telephone' => 'required|string',
+            'mot_de_passe' => 'required|min:6|confirmed',
+            'role' => 'required|string',
+            'code_parrainage' => 'nullable|string', // Code du parrain (ami)
+        ]);
+
+        // Recherche du parrain si un code a été renseigné
+        $parrain = null;
+        if ($request->filled('code_parrainage')) {
+            $parrain = Utilisateur::where('code_parrainage', strtoupper($request->code_parrainage))->first();
+        }
+
+        // Génération automatique du code propre à ce nouvel utilisateur
+        $monCodeUnique = $this->genererCodeParrainageUnique();
+
+        // Création de l'utilisateur
+        $nomComplet = trim($request->prenom . ' ' . $request->nom);
+
+        $user = Utilisateur::create([
+            'nom' => $nomComplet,
+            'email' => $request->email,
+            'telephone' => $request->telephone,
+            'mot_de_passe' => Hash::make($request->mot_de_passe),
+            'role' => $request->role,
+            'points_fidelite' => $parrain ? 5 : 0, // Bonus de bienvenue si parrainé
+            'code_parrainage' => $monCodeUnique,   // Son propre code généré au format 3L1C1L1C
+        ]);
+
+        // Attribution des points au parrain s'il existe
+        if ($parrain) {
+            $parrain->increment('points_fidelite', 15);
+        }
+
+        session(['user_id' => $user->id_utilisateur, 'user_nom' => $user->nom]);
+
+        return redirect()->route('login')->with('success', "Compte créé ! Votre code de parrainage attribué est : $monCodeUnique");
+    }
 
     // ==========================================
-    // 2. FONCTIONS MÉTIERS SPÉCIFIQUES
+    // FONCTIONS MÉTIERS SPÉCIFIQUES
     // ==========================================
 
     // Gestion des comptes employés (Admin / Gérant)
@@ -240,9 +309,52 @@ class UtilisateurController extends Controller
         }
     }
 
+    // Affiche la vue du formulaire de mot de passe oublié
+    public function showLinkRequestForm()
+    {
+        return view('forgotten-password');
+    }
+
+    // Traite l'envoi du lien de réinitialisation
+    public function sendResetLinkEmail(Request $request)
+    {
+        $request->validate([
+            'email' => 'required|email|exists:utilisateur,email'
+        ]);
+
+        // On stocke l'email en session pour pouvoir le renvoyer si besoin
+        session(['reset_email' => $request->email]);
+
+        //On redirige vers la vue email-sent.blade.php
+        return view('email-sent');
+    }
+
+    //On affiche le formulaire de création d'un nouveau mot de passe après clic sur le lien
+    public function showResetForm(Request $request, $token = null)
+    {
+        return view('reset-password', ['token' => $token]);
+    }
+
+    // Traite la mise à jour effective du mot de passe en BDD
+    public function resetPassword(Request $request)
+    {
+        $request->validate([
+            'email' => 'required|email|exists:utilisateur,email',
+            'password' => 'required|min:8|confirmed',
+        ]);
+
+        $user = Utilisateur::where('email', $request->email)->first();
+        if ($user) {
+            $user->update([
+                'mot_de_passe' => Hash::make($request->password)
+            ]);
+        }
+
+        return redirect()->route('connexion')->with('success', 'Votre mot de passe a été mis à jour avec succès.');
+    }
 
     // ==========================================
-    // 3. APPLICATION DU CRUD CLASSIQUE
+    // APPLICATION DU CRUD CLASSIQUE
     // ==========================================
 
     public function createUser(Request $request)

@@ -10,6 +10,8 @@ use App\Http\Controllers\CommentaireController;
 use App\Http\Controllers\PaiementController;
 use App\Http\Controllers\OffreController;
 use App\Http\Controllers\ReclamationController;
+use App\Http\Controllers\PasswordResetController;
+use App\Models\Paiement;
 
 /*
 
@@ -83,3 +85,16 @@ Route::prefix('reclamations')->group(function () {
     Route::put('/{id}', [ReclamationController::class, 'updateReclamation']);
     Route::delete('/{id}', [ReclamationController::class, 'deleteReclamation']);
 });
+
+// Les routes faites pour le traitement de la commande ainsi que le système de paiement
+//L'utilisateur valide son panier et choisit son mode de paiement
+Route::post('/commandes/{id}/payer', [PaiementController::class, 'traiterPaiement']);
+
+//L'employé confirme que le paiement a bien été reçu
+Route::post('/commandes/{id}/paiement/valider', [PaiementController::class, 'confirmerReceptionPaiement']);
+
+// Route pour demander l'envoi du lien de réinitialisation
+Route::post('/password/email', [PasswordResetController::class, 'sendResetLink']);
+
+// Route pour soumettre le nouveau mot de passe avec le token
+Route::post('/password/reset', [PasswordResetController::class, 'resetPassword']);

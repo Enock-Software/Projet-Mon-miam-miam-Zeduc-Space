@@ -13,6 +13,7 @@ class Utilisateur extends Model
     protected $table = 'utilisateur'; 
 
     protected $primaryKey = 'id_utilisateur';
+    public $timestamps = false;
 
     // Les champs que l'on a le droit de remplir massivement (protection contre les failles de mass-assignment)
     protected $fillable = [
