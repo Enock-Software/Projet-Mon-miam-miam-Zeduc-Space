@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Statistiques - Mon Miam Miam</title>
+  <link rel="stylesheet" href="styles/statistiques.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div>
+        <div class="sidebar__brand"><img src="Assets/Logo.png" alt="" class="brand-logo"> <span>Mon <span class="highlight">Miam</span> Miam</span></div>
+        <div class="sidebar__tag">ESPACE EMPLOYÉ</div>
+        
+        <nav class="sidebar__nav">
+          <a href="dashboard.html" class="sidebar__link">Tableau de bord</a>
+          <a href="commandes.html" class="sidebar__link">Commandes</a>
+          <a href="gestion-menu.html" class="sidebar__link">Gestion du menu</a>
+          <a href="reclamations.html" class="sidebar__link">Réclamations</a>
+          <a href="statistiques.html" class="sidebar__link sidebar__link--active">Statistiques</a>
+          
+          <div class="sidebar__group">
+            <a href="connexion.html" class="sidebar__link sidebar__link--gold">Déconnexion</a>
+          </div>
+        </nav>
+      </div>
+
+      <img src="Assets/floral.png" alt="Motif floral" class="sidebar__floral">
+      <div class="sidebar__profile">
+        <span class="sidebar__profile-icon" aria-hidden="true"></span>
+        <span><strong>Awa</strong><small>Employé</small></span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="page-header">
+        <h1 class="page-header__title">Statistiques</h1>
+        <p class="page-header__subtitle">Chiffres de la semaine.</p>
+      </header>
+
+      <!-- KPI Grid -->
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-card__title">COMMANDES <span>(7j)</span></div>
+          <div class="kpi-card__value">3</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-card__title">Chiffre d'affaires <span>(7j)</span></div>
+          <div class="kpi-card__value">2 400 F</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-card__title">Réclamations traitées</div>
+          <div class="kpi-card__value">0</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-card__title">Plat le plus VENDU</div>
+          <div class="kpi-card__value kpi-card__value--serif">Jus de bissap</div>
+        </div>
+      </section>
+
+      <!-- Charts Row 1 -->
+      <section class="charts-row">
+        <div class="chart-card">
+          <h2 class="chart-card__title">Chiffre d'affaires - 7 dernier jours</h2>
+          <div class="bar-chart-vertical">
+            <div class="y-axis">
+              <span>1600</span>
+              <span>1200</span>
+              <span>800</span>
+              <span>400</span>
+              <span>0</span>
+            </div>
+            <div class="bars-container">
+              <div class="bar-group"><div class="bar" style="height: 0%;"></div><span>lun</span></div>
+              <div class="bar-group"><div class="bar" style="height: 85%;"></div><span>mar</span></div>
+              <div class="bar-group"><div class="bar" style="height: 0%;"></div><span>mer</span></div>
+              <div class="bar-group"><div class="bar" style="height: 0%;"></div><span>jeu</span></div>
+              <div class="bar-group"><div class="bar" style="height: 45%;"></div><span>ven</span></div>
+              <div class="bar-group"><div class="bar" style="height: 0%;"></div><span>sam</span></div>
+              <div class="bar-group"><div class="bar" style="height: 0%;"></div><span>dim</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <h2 class="chart-card__title">Plats les plus vendus</h2>
+          <div class="bar-chart-horizontal">
+            <div class="h-label">Jus de bissap</div>
+            <div class="h-bar-container">
+              <div class="h-bar" style="width: 90%;"></div>
+              <div class="x-axis">
+                <span>0</span>
+                <span>0.75</span>
+                <span>1.5</span>
+                <span>2.25</span>
+                <span>3</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Charts Row 2 -->
+      <section class="chart-card full-width">
+        <h2 class="chart-card__title">Heures de pointe</h2>
+        <div class="bar-chart-vertical">
+          <div class="y-axis">
+            <span>4</span>
+            <span>3</span>
+            <span>2</span>
+            <span>1</span>
+            <span>0</span>
+          </div>
+          <div class="bars-container">
+            <div class="bar-group"><div class="bar" style="height: 25%;"></div><span>8h</span></div>
+            <div class="bar-group"><div class="bar" style="height: 0%;"></div><span>9h</span></div>
+            <div class="bar-group"><div class="bar" style="height: 0%;"></div><span>10h</span></div>
+            <div class="bar-group"><div class="bar" style="height: 0%;"></div><span>11h</span></div>
+            <div class="bar-group"><div class="bar" style="height: 0%;"></div><span>12h</span></div>
+            <div class="bar-group"><div class="bar" style="height: 0%;"></div><span>13h</span></div>
+            <div class="bar-group"><div class="bar" style="height: 0%;"></div><span>14h</span></div>
+            <div class="bar-group"><div class="bar" style="height: 0%;"></div><span>15h</span></div>
+            <div class="bar-group"><div class="bar" style="height: 0%;"></div><span>16h</span></div>
+            <div class="bar-group"><div class="bar" style="height: 0%;"></div><span>17h</span></div>
+            <div class="bar-group"><div class="bar" style="height: 0%;"></div><span>18h</span></div>
+            <div class="bar-group"><div class="bar" style="height: 0%;"></div><span>19h</span></div>
+            <div class="bar-group"><div class="bar" style="height: 0%;"></div><span>20h</span></div>
+            <div class="bar-group"><div class="bar" style="height: 0%;"></div><span>21h</span></div>
+            <div class="bar-group"><div class="bar" style="height: 0%;"></div><span>22h</span></div>
+            <div class="bar-group"><div class="bar" style="height: 45%;"></div><span>23h</span></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+</body>
+</html>
