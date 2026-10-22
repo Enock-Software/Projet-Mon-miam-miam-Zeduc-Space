@@ -13,7 +13,7 @@ class Commande extends Model
     protected $table = 'commande';
 
     protected $primaryKey = 'id_commande';
-
+    public $timestamps = false;
     //Les colonnes modifiables de la table
     protected $fillable = [
         'date_commande',

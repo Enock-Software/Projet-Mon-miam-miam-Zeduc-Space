@@ -13,7 +13,7 @@ class Reclamation extends Model
     protected $table = 'reclamation';
 
     protected $primaryKey = 'id_reclamation';
-
+    public $timestamps = false;
     // Les colonnes modifiables de la table plat
     protected $fillable = [
         'objet',

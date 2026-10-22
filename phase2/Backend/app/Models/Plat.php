@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Plat extends Model
 {
     use HasFactory;
-
+    public $timestamps = false; // Désactive la gestion automatique des timestamps
     // Précise le nom exact de la table dans la base de données
     protected $table = 'plat';
 

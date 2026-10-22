@@ -13,7 +13,7 @@ class Paiement extends Model
     protected $table = 'paiement';
 
     protected $primaryKey = 'id_paiement';
-
+    public $timestamps = false;
     // Les colonnes modifiables de la table plat
     protected $fillable = [
         'montant',

@@ -13,7 +13,7 @@ class Commentaire extends Model
     protected $table = 'commentaire';
 
     protected $primaryKey = 'id_commentaire';
-
+    public $timestamps = false;
     //Les colonnes modifiables de la table
     protected $fillable = [
         'contenu',
