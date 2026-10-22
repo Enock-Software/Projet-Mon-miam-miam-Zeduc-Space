@@ -11,8 +11,8 @@ class Paiement extends Model
 
     // Précise le nom exact de la table dans la base de données
     protected $table = 'paiement';
-
     protected $primaryKey = 'id_paiement';
+    public $timestamps = false; // Utilise date_paiement de la BDD
 
     // Les colonnes modifiables de la table plat
     protected $fillable = [
@@ -23,4 +23,8 @@ class Paiement extends Model
         'reference',
         'id_commande'
     ];
+
+    public function commande(){
+        return $this->belongsTo(Commande::class, 'id_commande', 'id_commande');
+    }
 }

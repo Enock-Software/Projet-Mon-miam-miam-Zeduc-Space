@@ -11,8 +11,8 @@ class Commande extends Model
 
     //Le nom exacte de la table dans la BDD
     protected $table = 'commande';
-
     protected $primaryKey = 'id_commande';
+    public $timestamps = false; // Utilise date_commande de la BDD
 
     //Les colonnes modifiables de la table
     protected $fillable = [
@@ -29,4 +29,8 @@ class Commande extends Model
         'id_validateur',
         'date_validation'
     ];
+
+    public function paiement(){
+        return $this->hasMany(Paiement::class, 'id_commande', 'id_commande');
+    }
 }

@@ -1,0 +1,528 @@
+/* --- REGLES GENERALES --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #f6f5f0;
+  color: #1a1a1a;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  display: flex;
+  justify-content: center;
+}
+
+.container {
+  width: 100%;
+  max-width: 900px;
+  background-color: #fbf9f4;
+  padding: 20px 30px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.05);
+}
+
+/* --- TYPOGRAPHIE & COULEURS --- */
+.highlight {
+  color: #c49a62;
+}
+
+.highlight-italic {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: #c49a62;
+  font-weight: 400;
+}
+
+.dash {
+  display: inline-block;
+  width: 20px;
+  height: 1px;
+  background-color: #c49a62;
+  vertical-align: middle;
+  margin: 0 5px;
+}
+
+/* --- NAVBAR --- */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0 30px 0;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo {
+  height: 35px;
+  object-fit: contain;
+}
+
+.brand-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #4a4a4a;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.nav-links a.active {
+  font-weight: 700;
+  color: #1a1a1a;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.nav-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* --- BOUTONS --- */
+.btn {
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid #1a1a1a;
+  color: #1a1a1a;
+}
+
+.btn-gold {
+  background-color: #cfb889;
+  color: #ffffff;
+}
+
+.btn-black {
+  background-color: #000000;
+  color: #ffffff;
+  border-radius: 20px;
+}
+
+/* --- HERO SECTION --- */
+.hero-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 50px;
+  gap: 20px;
+}
+
+.hero-left {
+  flex: 1;
+}
+
+.section-tag {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #8c764b;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  line-height: 1.1;
+  color: #1a1a1a;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+.hero-description {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #4a4a4a;
+  margin-bottom: 25px;
+  max-width: 420px;
+}
+
+.brand-link {
+  color: #c49a62;
+  font-weight: 600;
+}
+
+.highlight-inline {
+  color: #c49a62;
+  font-weight: 600;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.hero-right {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Card Plat du Jour */
+.dish-card-featured {
+  width: 320px;
+  height: 380px;
+  border-radius: 24px;
+  background-image: url('../Assets/poulet-dg.jpeg');
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+  color: #ffffff;
+}
+
+.dish-card-featured::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  border-radius: 24px;
+  background: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.8) 100%);
+}
+
+.featured-badge, .featured-content {
+  position: relative;
+  z-index: 1;
+}
+
+.featured-badge {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.featured-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  margin-bottom: 5px;
+}
+
+.featured-subtitle {
+  font-size: 12px;
+  opacity: 0.9;
+  margin-bottom: 20px;
+}
+
+.featured-price {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.btn-add {
+  background-color: #cfb889;
+  border: none;
+  color: #000;
+  padding: 8px 16px;
+  border-radius: 15px;
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* --- MENU DU JOUR SECTION --- */
+.menu-section {
+  margin-bottom: 50px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 20px;
+}
+
+.section-tag-small {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #8c764b;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  color: #1a1a1a;
+}
+
+.see-all {
+  text-decoration: none;
+  color: #8c764b;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.menu-card {
+  background-color: #050505;
+  border-radius: 18px;
+  height: 120px;
+  display: flex;
+  overflow: hidden;
+  color: #ffffff;
+}
+
+.menu-card-info {
+  flex: 1;
+  padding: 15px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.menu-card-info.text-right {
+  text-align: right;
+  align-items: flex-end;
+}
+
+.badge {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: #aaa;
+  margin-bottom: 4px;
+}
+
+.menu-card-info h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+
+.menu-card-info p {
+  font-size: 11px;
+  color: #888;
+  margin-bottom: 10px;
+}
+
+.price-action {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.flex-end {
+  justify-content: flex-end;
+}
+
+.price {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.btn-circle {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: #cfb889;
+  border: none;
+  color: #000;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-unavailable {
+  background-color: #1a1a1a;
+  color: #888;
+  font-size: 10px;
+  padding: 4px 10px;
+  border-radius: 10px;
+  border: 1px solid #333;
+}
+
+.menu-card-img {
+  width: 45%;
+  background-size: cover;
+  background-position: center;
+}
+
+/* --- SECTION PROMOTIONS --- */
+.promo-section {
+  background-color: #f3ece0;
+  margin: 0 -30px 40px -30px;
+  padding: 30px;
+}
+
+.center-header {
+  align-items: center;
+}
+
+.section-tag-small.center {
+  text-align: center;
+}
+
+.promo-see-all {
+  font-size: 12px;
+}
+
+.promo-cards {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.promo-card {
+  flex: 1;
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 180px;
+}
+
+.promo-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #000;
+  color: gold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.promo-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.promo-card p {
+  font-size: 11px;
+  color: #666;
+  line-height: 1.4;
+  margin-bottom: 15px;
+}
+
+.promo-date {
+  font-size: 10px;
+  color: #8c764b;
+  font-weight: 600;
+}
+
+/* --- SECTION ÉVÉNEMENTS --- */
+.events-section {
+  margin-bottom: 40px;
+}
+
+.events-list {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.event-item {
+  display: flex;
+  align-items: center;
+  background-color: #fbf9f4;
+  padding: 10px 0;
+  border-bottom: 1px solid #eae6df;
+}
+
+.event-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  margin-right: 15px;
+}
+
+.event-date .day {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #8c764b;
+  line-height: 1;
+}
+
+.event-date .month {
+  font-size: 9px;
+  font-weight: 700;
+  color: #8c764b;
+}
+
+.event-details {
+  flex: 1;
+}
+
+.event-details h4 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 2px;
+}
+
+.event-details p {
+  font-size: 11px;
+  color: #888;
+}
+
+.event-time {
+  background-color: #000;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 12px;
+}
+
+/* --- FOOTER --- */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 20px;
+  border-top: 1px solid #eae6df;
+}
+
+.footer-sub {
+  font-size: 11px;
+  color: #888;
+  margin-top: 4px;
+}
+.footer-content{
+  display:inline-flex ;
+  align-items: center;
+  gap: 30px;
+}
