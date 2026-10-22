@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mon Miam Miam — Menu du jour</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#faf7f0;
+  --gold:#8c6d2f;
+  --tan:#d4c09a;
+  --ink:#16120d;
+  --line:#d9d9d9;
+  --serif:"Playfair Display", Georgia, "Times New Roman", serif;
+  --sans:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans)}
+
+/* ---------- Header ---------- */
+.header{
+  display:flex;align-items:center;gap:20px;
+  background:#fff;border:1px solid var(--line);
+  border-radius:28px 28px 0 0;
+  padding:14px 22px;
+}
+.header__back{color:var(--gold);display:flex;align-items:center;text-decoration:none}
+.header__back svg{width:26px;height:26px}
+.header__logo{height:44px;width:auto;display:block}
+.header__title{font-family:var(--serif);font-weight:700;font-size:26px;margin:0}
+.header__title em,.footer__brand em{font-style:italic;font-weight:500;color:var(--gold)}
+
+/* ---------- Page ---------- */
+.page{max-width:980px;margin:0 auto;padding:60px 24px 40px;position:relative}
+.page::before{
+  content:"";position:absolute;top:0;left:-70px;width:520px;height:560px;
+  background:url("assets/floral.png") no-repeat left top / contain;
+  mix-blend-mode:multiply;opacity:.55;pointer-events:none;z-index:0;
+}
+.page > *{position:relative;z-index:1}
+.eyebrow{
+  display:flex;align-items:center;gap:30px;
+  color:var(--gold);font-size:17px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:24px;
+}
+.eyebrow::before,.eyebrow::after{content:"";height:2px;background:var(--tan);width:70px}
+.eyebrow::after{width:100px}
+.page__title{font-family:var(--serif);font-weight:700;font-size:44px;line-height:1.15;margin:0 0 20px}
+.page__lead{font-size:20px;margin:0 0 56px}
+.page__lead span{color:var(--gold)}
+
+/* ---------- Filtres ---------- */
+.filters{display:flex;flex-wrap:nowrap;gap:14px;margin-bottom:36px}
+.chip{
+  font:inherit;font-size:16px;color:var(--ink);cursor:pointer;
+  padding:10px 26px;border-radius:99px;
+  border:1px solid var(--tan);background:transparent;
+  transition:background .2s;
+}
+.chip:hover{background:rgba(212,192,154,.25)}
+.chip.is-active{background:var(--tan);border-color:var(--tan)}
+
+/* ---------- Cartes ---------- */
+.list{display:flex;flex-direction:column;gap:34px}
+.card{
+  position:relative;display:flex;align-items:center;
+  min-height:210px;background:#000;color:#fff;
+  border-radius:28px;overflow:hidden;
+}
+.card__media{
+  position:absolute;top:0;bottom:0;width:50%;
+  object-fit:cover;height:100%;
+}
+.card--img-right .card__media{
+  right:0;
+  -webkit-mask-image:linear-gradient(to left,#000 55%,transparent);
+          mask-image:linear-gradient(to left,#000 55%,transparent);
+}
+.card--img-left .card__media{
+  left:0;
+  -webkit-mask-image:linear-gradient(to right,#000 55%,transparent);
+          mask-image:linear-gradient(to right,#000 55%,transparent);
+}
+.card__body{position:relative;z-index:1;width:52%;padding:26px 40px}
+.card--img-left .card__body{margin-left:auto;text-align:right}
+
+.card__cat{font-size:15px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--tan);margin:0 0 4px}
+.card__name{font-family:var(--serif);font-weight:500;font-size:28px;margin:0 0 8px}
+.card__desc{font-size:16px;margin:0 0 12px}
+
+.card__buy{display:flex;align-items:center;gap:14px}
+.card--img-left .card__buy{justify-content:flex-end}
+.card__price{font-family:var(--serif);font-weight:500;font-size:44px;color:var(--tan);line-height:1}
+.add{
+  width:50px;height:50px;border-radius:50%;border:0;cursor:pointer;
+  background:var(--tan);color:var(--ink);font-size:30px;line-height:1;
+  display:grid;place-items:center;transition:transform .15s;
+}
+.add:hover:not(:disabled){transform:scale(1.1)}
+.add:disabled{opacity:.55;cursor:not-allowed}
+.badge{
+  font-size:17px;color:var(--tan);padding:10px 30px;border-radius:99px;
+  border:1px solid var(--tan);
+}
+.empty{text-align:center;color:#6b6252;padding:40px 0}
+
+/* ---------- Footer ---------- */
+.footer{border-top:1px solid var(--line);text-align:center;padding:28px 16px 40px;margin-top:20px}
+.footer__brand{font-family:var(--serif);font-weight:700;font-size:26px;margin:0 0 6px}
+.footer__sub{color:#6b6b6b;font-size:17px;margin:0}
+
+/* ---------- Toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);
+  background:#000;color:var(--tan);padding:12px 22px;border-radius:99px;font-size:15px;
+  opacity:0;pointer-events:none;transition:all .25s;z-index:20;
+}
+.toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- Mobile ---------- */
+@media (max-width:700px){
+  .header{padding:12px 14px;gap:12px}
+  .header__logo{height:46px}
+  .header__title{font-size:20px}
+  .page{padding:36px 16px 24px}
+  .page::before{left:-60px;width:320px;height:380px}
+  .page__title{font-size:30px}
+  .page__lead{font-size:16px;margin-bottom:32px}
+  .eyebrow{font-size:14px;gap:12px}
+  .eyebrow::before,.eyebrow::after{width:30px}
+  .filters{gap:10px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}
+  .chip{min-width:auto;padding:10px 18px;font-size:15px;white-space:nowrap}
+  .list{gap:20px}
+  .card{min-height:170px;border-radius:22px}
+  .card__body{width:62%;padding:18px 18px}
+  .card__name{font-size:22px}
+  .card__desc{font-size:13px}
+  .card__price{font-size:30px}
+  .add{width:40px;height:40px;font-size:24px}
+  .badge{font-size:13px;padding:7px 14px}
+  .card__buy{flex-wrap:wrap;gap:8px}
+}
+</style>
+</head>
+<body>
+
+<!-- ======= HEADER (à remplacer par le tien si tu l'as déjà) ======= -->
+<header class="header">
+  <a href="accueil.html" class="header__back" aria-label="Retour à l'accueil">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M10 6l-6 6 6 6"/></svg>
+  </a>
+  <img class="header__logo" src="Assets/Logo.png" alt="ZeDuc-Sp@ce">
+  <h1 class="header__title">Mon <em>Miam</em> Miam</h1>
+</header>
+
+<!-- ======= CONTENU ======= -->
+<main class="page">
+  <div class="eyebrow">Aujourd'hui</div>
+  <h2 class="page__title">Menu complet du jour</h2>
+  <p class="page__lead">Les plats préparés par <span>ZeDuc@Space,</span> aujourd'hui</p>
+
+  <div class="filters" id="filters">
+    <button class="chip is-active" data-cat="tout">Tout</button>
+    <button class="chip" data-cat="plat">Plats</button>
+    <button class="chip" data-cat="entree">Entrées</button>
+    <button class="chip" data-cat="boisson">Boissons</button>
+    <button class="chip" data-cat="dessert">Desserts</button>
+  </div>
+
+  <section class="list" id="list"></section>
+</main>
+
+<!-- ======= FOOTER ======= -->
+<footer class="footer">
+  <p class="footer__brand">Mon <em>Miam</em> Miam</p>
+  <p class="footer__sub">Restaurant ZeducSpace - Résidence La Terrasse.</p>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* Les données du menu : pour ajouter un plat, ajoute simplement une ligne ici.
+   cat = plat | entree | boisson | dessert      dispo = true / false */
+const MENU = [
+  { cat:"plat",    label:"Plat",       nom:"Ndolé",          desc:"Arachides, crevettes, boeuf, plantain", prix:1000, img:"assets/ndole.jpeg",       dispo:true  },
+  { cat:"boisson", label:"Boisson",    nom:"Jus de bissap",  desc:"Fait maison, servi bien frais",         prix:500,  img:"assets/bissap.jpeg",      dispo:true  },
+  { cat:"entree",  label:"Entrée",     nom:"Beignets haricots", desc:"Le classique du matin, sauce maison", prix:500, img:"assets/beignets.jpeg",    dispo:false },
+  { cat:"plat",    label:"Plat phare", nom:"Poulet DG",      desc:"Un délice pour les papilles",           prix:2000, img:"assets/poulet-dg.jpeg",   dispo:true  },
+  { cat:"boisson", label:"Boisson",    nom:"Jus d'ananas",   desc:"Fait maison, servi bien frais",         prix:500,  img:"assets/jus-ananas.jpeg",  dispo:false },
+  { cat:"dessert", label:"Dessert",    nom:"Crêpes",         desc:"Un petit déssert pour vous régaler",    prix:500,  img:"assets/crepe.jpeg",      dispo:true  }
+];
+
+const list = document.getElementById('list');
+const toast = document.getElementById('toast');
+let toastTimer;
+
+const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fcfa = n => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u202F') + '\u00A0F';
+
+function render(cat){
+  const items = MENU.filter(p => cat === 'tout' || p.cat === cat);
+  if(!items.length){ list.innerHTML = '<p class="empty">Rien à afficher pour cette catégorie aujourd\'hui.</p>'; return; }
+
+  list.innerHTML = items.map((p, i) => {
+    const side = i % 2 === 0 ? 'right' : 'left';   // l'image alterne droite / gauche
+    return `
+    <article class="card card--img-${side}">
+      <img class="card__media" src="${esc(p.img)}" alt="${esc(p.nom)}" onerror="this.style.display='none'">
+      <div class="card__body">
+        <p class="card__cat">${esc(p.label)}</p>
+        <h3 class="card__name">${esc(p.nom)}</h3>
+        <p class="card__desc">${esc(p.desc)}</p>
+        <div class="card__buy">
+          <span class="card__price">${fcfa(p.prix)}</span>
+          <button class="add" data-nom="${esc(p.nom)}" aria-label="Ajouter ${esc(p.nom)}" ${p.dispo ? '' : 'disabled'}>+</button>
+          ${p.dispo ? '' : '<span class="badge">Indisponible</span>'}
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+/* Filtres */
+document.getElementById('filters').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if(!b) return;
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('is-active'));
+  b.classList.add('is-active');
+  render(b.dataset.cat);
+});
+
+/* Bouton + */
+list.addEventListener('click', e => {
+  const b = e.target.closest('.add'); if(!b || b.disabled) return;
+  toast.textContent = b.dataset.nom + ' ajouté à ta commande';
+  toast.classList.add('is-on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('is-on'), 1800);
+  // TODO : ici, ajouter l'article au panier (localStorage ou envoi vers le serveur)
+});
+
+render('tout');
+</script>
+</body>
+</html>
