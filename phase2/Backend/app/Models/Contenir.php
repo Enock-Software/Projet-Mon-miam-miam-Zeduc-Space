@@ -11,6 +11,7 @@ class Contenir extends Model
 
     //Le nom exacte de la table dans la BDD
     protected $table = 'contenir';
+    public $timestamps = false;
 
     //Les colonnes modifiables de la table
     protected $fillable = [

@@ -13,6 +13,7 @@ class PointFidelite extends Model
     protected $table = 'point_fidelite';
 
     protected $primaryKey = 'id_point';
+    public $timestamps = false;
 
     // Les colonnes modifiables de la table plat
     protected $fillable = [

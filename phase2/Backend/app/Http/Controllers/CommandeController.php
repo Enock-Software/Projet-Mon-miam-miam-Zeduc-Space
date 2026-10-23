@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Commande;
 use App\Models\Plat;
 use App\Models\Utilisateur;
+use App\Services\PanierService;
 use Illuminate\Support\Facades\DB;
 
 class CommandeController extends Controller
@@ -130,9 +131,40 @@ class CommandeController extends Controller
         }
     }
 
+    //Fonction pour ajouter un plat dans une commande
+    public function ajouterPlat(Request $request, PanierService $panierService)
+    {
+        $utilisateur = Utilisateur::find(session('user_id'));
+        if (! $utilisateur) {
+            if ($request->expectsJson()) {
+                return response()->json(['message' => 'Veuillez vous connecter pour ajouter un plat au panier.'], 401);
+            }
+
+            return redirect()->route('connexion')->with('error', 'Veuillez vous connecter pour ajouter un plat au panier.');
+        }
+
+        $donnees = $request->validate([
+            'plat_id' => 'required|integer',
+        ]);
+
+        $plat = Plat::where('id_plat', $donnees['plat_id'])
+            ->where('disponible', 1)
+            ->firstOrFail();
+        $nombreArticles = $panierService->ajouter($utilisateur, (int) $plat->id_plat);
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'message' => $plat->nom.' ajouté au panier.',
+                'nombre_articles' => $nombreArticles,
+            ]);
+        }
+
+        return back()->with('success', $plat->nom.' ajouté au panier avec succès !');
+    }
+
 
     // ==========================================
-    // 2. APPLICATION DU CRUD CLASSIQUE
+    // APPLICATION DU CRUD CLASSIQUE
     // ==========================================
 
     // Lister toutes les commandes

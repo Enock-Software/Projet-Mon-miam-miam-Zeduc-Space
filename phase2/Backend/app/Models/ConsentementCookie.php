@@ -13,6 +13,7 @@ class ConsentementCookie extends Model
     protected $table = 'consentement_cookie';
 
     protected $primaryKey = 'id_consentement';
+    public $timestamps = false;
 
     //Les colonnes modifiables de la table
     protected $fillable = [

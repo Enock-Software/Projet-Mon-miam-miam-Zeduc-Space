@@ -11,6 +11,7 @@ class Modifier extends Model
 
     //Le nom exacte de la table dans la BDD
     protected $table = 'modifier';
+    public $timestamps = false;
 
     //Les colonnes modifiables de la table
     protected $fillable = [

@@ -4,11 +4,14 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Plat;
+use App\Models\Utilisateur;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\DB;
 
 class PlatController extends Controller
 {
     // ==========================================
-    // 1. FONCTIONS MÉTIERS SPÉCIFIQUES
+    // FONCTIONS MÉTIERS SPÉCIFIQUES
     // ==========================================
 
     // Récupération des plats disponibles, triés avec le plat du jour en premier
@@ -58,7 +61,7 @@ class PlatController extends Controller
 
 
     // ==========================================
-    // 2. APPLICATION DU CRUD CLASSIQUE
+    // APPLICATION DU CRUD CLASSIQUE
     // ==========================================
 
     // Lister tous les plats (utilisé pour ta route /plats de test)
@@ -114,13 +117,66 @@ class PlatController extends Controller
     }
 
     // Suppression d'un plat via ID
-    public function deletePlat($id_plat)
+    public function deletePlat(Request $request, $id_plat)
     {
+        $employe = Utilisateur::find(session('user_id'));
+        if (! $employe || ! in_array($employe->role, ['employe', 'gerant', 'admin'], true)) {
+            return redirect()->route('connexion')->with('error', 'Veuillez vous connecter avec un compte employé.');
+        }
+
         $plat = Plat::find($id_plat);
         if ($plat) {
+            if (DB::table('contenir')->where('id_plat', $plat->id_plat)->exists()) {
+                $plat->update(['disponible' => false]);
+
+                if ($request->expectsJson()) {
+                    return response()->json(['message' => 'Ce plat figure dans des commandes et a été désactivé.'], 409);
+                }
+
+                return redirect()->route('employe.gestion-menu')->with(
+                    'success',
+                    "Ce plat figure dans des commandes : il a été désactivé au lieu d'être supprimé."
+                );
+            }
+
             $plat->delete();
-            return response()->json(['message' => 'Plat supprimé avec succès']);
+            if ($request->expectsJson()) {
+                return response()->json(['message' => 'Plat supprimé avec succès']);
+            }
+
+            return redirect()->route('employe.gestion-menu')->with('success', 'Le plat a été supprimé.');
         }
-        return response()->json(['message' => 'Plat non trouvé'], 404);
+
+        if ($request->expectsJson()) {
+            return response()->json(['message' => 'Plat non trouvé'], 404);
+        }
+
+        return redirect()->route('employe.gestion-menu')->with('error', 'Plat non trouvé.');
+    }
+
+    public function storeFromEmploye(Request $request): RedirectResponse
+    {
+        $employe = Utilisateur::find(session('user_id'));
+        if (! $employe || ! in_array($employe->role, ['employe', 'gerant', 'admin'], true)) {
+            return redirect()->route('connexion')->with('error', 'Veuillez vous connecter avec un compte employé.');
+        }
+
+        $donnees = $request->validate([
+            'nom' => ['required', 'string', 'max:120'],
+            'description' => ['nullable', 'string'],
+            'prix' => ['required', 'numeric', 'min:0.01'],
+            'categorie' => ['required', 'string', 'max:50'],
+            'image' => ['nullable', 'string', 'max:255'],
+            'disponible' => ['nullable', 'boolean'],
+            'plat_du_jour' => ['nullable', 'boolean'],
+        ]);
+
+        Plat::create([
+            ...$donnees,
+            'disponible' => $request->boolean('disponible'),
+            'plat_du_jour' => $request->boolean('plat_du_jour'),
+        ]);
+
+        return redirect()->route('employe.gestion-menu')->with('success', 'Le plat a été ajouté au menu.');
     }
 }

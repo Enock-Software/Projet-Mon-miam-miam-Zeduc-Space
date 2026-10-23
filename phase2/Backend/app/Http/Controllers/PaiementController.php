@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Paiement;
 use App\Models\Commande;
+use Carbon\Carbon;
 
 class PaiementController extends Controller
 {
@@ -48,9 +49,117 @@ class PaiementController extends Controller
         }
     }
 
+    //Fonction pour le traitement du paiement après validation de al commande
+    public function traiterPaiement(Request $request, $id_commande)
+    {
+        $request->validate([
+            'mode_paiement' => 'required|in:cash,mtn,orange,carte_bancaire',
+        ]);
+
+        $commande = Commande::findOrFail($id_commande);
+        
+        // Génération de la référence unique (ex: CP-20261020-0005)
+        $referenceRef = 'CP-' . date('Ymd') . '-' . str_pad($commande->id_commande, 4, '0', STR_PAD_LEFT);
+
+        // SI LE PAIEMENT EN ESPÈCES (Cash sur place)
+        if ($request->mode_paiement === 'cash') {
+            $commande->statut = 'en_attente';
+            $commande->save();
+
+            Paiement::create([
+                'montant' => $commande->montant_total,
+                'mode_paiement' => 'cash',
+                'statut' => 'en_attente',
+                'date_paiement' => Carbon::now(),
+                'reference' => $referenceRef,
+                'id_commande' => $commande->id_commande,
+            ]);
+
+            return response()->json([
+                'message' => 'Commande enregistrée. Veuillez régler en espèces sur place au restaurant.',
+                'référence' => $referenceRef,
+                'statut' => 'en_attente'
+            ]);
+        } 
+        
+        // SI PAIEMENT PAR MTN MOBILE MONEY
+        elseif ($request->mode_paiement === 'mtn') {
+            $commande->statut = 'en_attente';
+            $commande->save();
+
+            Paiement::updateOrCreate(
+                ['id_commande' => $commande->id_commande], // Condition de recherche
+                [
+                    'montant' => $commande->montant_total,
+                    'mode_paiement' => 'mobile_money',
+                    'statut' => 'en_attente',
+                    'date_paiement' => Carbon::now(),
+                    'reference' => $referenceRef . ' (MTN)',
+                ]
+            );
+
+            return response()->json([
+                'message' => 'Veuillez effectuer le dépôt MTN MoMo sur le numéro du restaurant.',
+                'operateur' => 'MTN Mobile Money',
+                'numero_depot' => '+237 670 00 00 00',
+                'montant_a_payer' => $commande->montant_total,
+                'reference' => $referenceRef,
+                'statut' => 'en_attente'
+            ]);
+        } 
+        
+        // SI PAIEMENT PAR ORANGE MONEY
+        elseif ($request->mode_paiement === 'orange') {
+            $commande->statut = 'en_attente';
+            $commande->save();
+
+            Paiement::updateOrCreate(
+                ['id_commande' => $commande->id_commande], // Condition de recherche
+                [
+                    'montant' => $commande->montant_total,
+                    'mode_paiement' => 'mobile_money',
+                    'statut' => 'en_attente',
+                    'date_paiement' => Carbon::now(),
+                    'reference' => $referenceRef . ' (Orange)',
+                ]
+            );
+
+            return response()->json([
+                'message' => 'Veuillez effectuer le dépôt Orange Money sur le numéro du restaurant.',
+                'operateur' => 'Orange Money',
+                'numero_depot' => '+237 690 00 00 00',
+                'montant_a_payer' => $commande->montant_total,
+                'reference' => $referenceRef,
+                'statut' => 'en_attente'
+            ]);
+        }  
+        
+        // SI LE PAIEMENT SE FAIT PAR CARTE BANCAIRE
+        elseif ($request->mode_paiement === 'carte_bancaire') {
+            $commande->statut = 'en_attente';
+            $commande->save();
+
+            Paiement::updateOrCreate(
+                ['id_commande' => $commande->id_commande], //Condition de recherche
+                [
+                'montant' => $commande->montant_total,
+                'mode_paiement' => 'carte_bancaire',
+                'statut' => 'en_attente',
+                'date_paiement' => Carbon::now(),
+                'reference' => $referenceRef,
+                ]
+            );
+
+            return response()->json([
+                'message' => 'Veuillez saisir les informations de votre carte bancaire.',
+                'reference' => $referenceRef,
+                'champs_requis' => ['numero_carte', 'expiration', 'cvv']
+            ]);
+        }
+    }
 
     // ==========================================
-    // 2. APPLICATION DU CRUD CLASSIQUE
+    // APPLICATION DU CRUD CLASSIQUE
     // ==========================================
 
     public function index()

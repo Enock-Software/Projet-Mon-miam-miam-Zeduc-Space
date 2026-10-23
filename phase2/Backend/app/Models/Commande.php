@@ -11,8 +11,8 @@ class Commande extends Model
 
     //Le nom exacte de la table dans la BDD
     protected $table = 'commande';
-
     protected $primaryKey = 'id_commande';
+    public $timestamps = false; // Utilise date_commande de la BDD
 
     //Les colonnes modifiables de la table
     protected $fillable = [
@@ -29,4 +29,19 @@ class Commande extends Model
         'id_validateur',
         'date_validation'
     ];
+
+    public function paiement(){
+        return $this->hasOne(Paiement::class, 'id_commande', 'id_commande');
+    }
+
+    public function utilisateur()
+    {
+        return $this->belongsTo(Utilisateur::class, 'id_utilisateur', 'id_utilisateur');
+    }
+
+    public function plats()
+    {
+        return $this->belongsToMany(Plat::class, 'contenir', 'id_commande', 'id_plat')
+            ->withPivot('quantite', 'prix_unitaire');
+    }
 }

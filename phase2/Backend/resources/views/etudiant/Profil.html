@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mon Miam Miam – Profil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <!-- Style de la page -->
+  <link rel="stylesheet" href="../../../public/css/etudiant/Profil.css">
+  <link rel="stylesheet" href="../../../public/css/etudiant/Animations.css">
+</head>
+<body>
+  <div class="page">
+
+    <!-- ========== SIDEBAR ========== -->
+    <aside class="sidebar">
+      <div class="logo">
+        <img src="../../../public/images/Logo.png" alt="Logo Mon Miam Miam">
+        <span>Mon <em>Miam</em> Miam</span>
+      </div>
+      <p class="sidebar__title">Espace Étudiants</p>
+      <nav class="nav">
+        <a href="index.html">Tableau de Bord</a>
+        <a href="commander.html">Commander</a>
+        <a href="Mes_commandes.html">Mes commandes</a>
+        <a href="Panier.html">Panier</a>
+        <a href="Fidelite.html">Fidélité</a>
+        <a href="Parrainage.html">Parrainage</a>
+        <a href="Reclamations.html">Réclamations</a>
+        <a href="Profil.html" class="is-active">Profil</a>
+      </nav>
+    </aside>
+
+    <main>
+      <header class="welcome">
+        <small>Bienvenue!!!</small>
+        <h1>Britanny</h1>
+      </header>
+
+      <h2 class="title">Profil</h2>
+
+      <section class="profile">
+
+        <!-- ===== Informations personnelles ===== -->
+        <form class="card card--info" id="formInfo">
+          <h3 class="card__title">Informations personnelles</h3>
+
+          <div class="f"><label for="nom">Nom</label>
+            <input class="input" id="nom" type="text" autocomplete="name"></div>
+          <div class="f"><label for="email">Email</label>
+            <input class="input" id="email" type="email" autocomplete="email"></div>
+          <div class="f"><label for="tel">Téléphone</label>
+            <input class="input" id="tel" type="tel" autocomplete="tel"></div>
+          <div class="f"><label for="lieu">Localisation de livraison</label>
+            <input class="input" id="lieu" type="text"></div>
+
+          <button class="pill pill--primary save" type="submit">Enregistrer</button>
+        </form>
+
+        <!-- ===== Mot de passe ===== -->
+        <form class="card card--pw" id="formPw">
+          <h3 class="card__title">Mot de passe</h3>
+
+          <div class="f2"><label for="actuel">Mot de passe actuel</label>
+            <input class="input" id="actuel" type="password" autocomplete="current-password"></div>
+          <div class="f2"><label for="nouveau">Nouveau mot de passe</label>
+            <input class="input" id="nouveau" type="password" autocomplete="new-password"
+                   placeholder="1 majuscule et 1 chiffre minimum"></div>
+
+          <button class="pill pill--primary change" type="submit">Modifier</button>
+
+          <!-- Mets ici le nom de ta page de connexion à la place de "#" -->
+          <a class="pill pill--dark logout" href="#">Se déconnecter</a>
+        </form>
+      </section>
+    </main>
+  </div>
+  <script>
+    // Petit retour visuel quand on clique sur Enregistrer / Modifier (sans recharger la page)
+    function confirmer(formId, texte) {
+      document.getElementById(formId).addEventListener("submit", function (e) {
+        e.preventDefault();
+        var b = this.querySelector("button[type=submit]");
+        var avant = b.textContent;
+        b.textContent = texte;
+        setTimeout(function () { b.textContent = avant; }, 1500);
+      });
+    }
+    confirmer("formInfo", "Enregistré ✓");
+    confirmer("formPw", "Modifié ✓");
+  </script>
+  <script src="scripts/script.js"></script>
+</body>
+</html>
