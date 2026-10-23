@@ -83,7 +83,11 @@
       </form>
 
       <div class="auth-form__footer">
+<<<<<<< HEAD
         Déjà un compte? <a href="{{ route('connexion') }}">Se connecter</a>
+=======
+        Déjà un compte? <a href="{{ route('login') }}">Se connecter</a>
+>>>>>>> e44f2f81e2289a83c2a3c63a81068004594d0027
       </div>
     </div>
 
@@ -101,7 +105,11 @@
         <h2 class="auth-banner__title">Une place vous<br>est <em>réservée.</em></h2>
         <ul class="auth-banner__bullets">
           <li><span>★</span> Commandez en ligne, sans attente</li>
+<<<<<<< HEAD
           <li><span>★</span> {{ $pointsPourReduction }} points = {{ number_format($montantReduction, 0, ',', ' ') }} F offerts</li>
+=======
+          <li><span>★</span> 15 points = 1000F offerts</li>
+>>>>>>> e44f2f81e2289a83c2a3c63a81068004594d0027
           <li><span>★</span> Parrainez vos amis, gagnez des bonus</li>
         </ul>
       </div>

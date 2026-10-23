@@ -29,13 +29,21 @@
 
         <div class="stat-card">
           <div class="stat-card__tag">À VALIDER</div>
+<<<<<<< HEAD
           <div class="stat-card__value">{{ $commandesAValiderCount }}</div>
+=======
+          <div class="stat-card__value">{{ $commandesAValiderCount ?? 2 }}</div>
+>>>>>>> e44f2f81e2289a83c2a3c63a81068004594d0027
           <a href="{{ route('employe.commandes') }}" class="stat-card__link">Voir les commandes &rarr;</a>
         </div>
 
         <div class="stat-card">
           <div class="stat-card__tag">RÉCLAMATIONS EN ATTENTE</div>
+<<<<<<< HEAD
           <div class="stat-card__value">{{ $reclamationsCount }}</div>
+=======
+          <div class="stat-card__value">{{ $reclamationsCount ?? 0 }}</div>
+>>>>>>> e44f2f81e2289a83c2a3c63a81068004594d0027
           <a href="{{ route('employe.reclamations') }}" class="stat-card__link">Voir les réclamations &rarr;</a>
         </div>
       </section>
@@ -50,13 +58,21 @@
                 <span class="order-item__time">{{ \Carbon\Carbon::parse($cmd->date_commande)->format('H:i') }}</span>
               </div>
             @empty
+<<<<<<< HEAD
               <div class="order-item">Aucune commande à valider.</div>
+=======
+              <div class="order-item">
+                <div><strong class="order-item__num">n° 207</strong> Farida SANKE-NKWEA 800F</div>
+                <span class="order-item__time">23:09</span>
+              </div>
+>>>>>>> e44f2f81e2289a83c2a3c63a81068004594d0027
             @endforelse
           </div>
         </div>
 
         <div>
           <h2 class="section-title">Réclamations en attente</h2>
+<<<<<<< HEAD
           <div class="card-list">
             @forelse ($reclamationsEnAttente as $reclamation)
               <div class="order-item">
@@ -70,6 +86,10 @@
             @empty
               <div class="empty-card">Aucune réclamation en attente.</div>
             @endforelse
+=======
+          <div class="empty-card">
+            Aucune réclamation en attente.
+>>>>>>> e44f2f81e2289a83c2a3c63a81068004594d0027
           </div>
         </div>
       </section>

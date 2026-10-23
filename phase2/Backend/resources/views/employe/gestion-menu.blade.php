@@ -19,6 +19,7 @@
         <h1 class="page-header__title">Gestion du menu</h1>
         <p class="page-header__subtitle">Ce que vous créez ici s'affiche sur la page d'accueil.</p>
       </header>
+<<<<<<< HEAD
       @if (session('success'))
         <p role="status">{{ session('success') }}</p>
       @endif
@@ -28,10 +29,13 @@
       @if ($errors->any())
         <p role="alert">{{ $errors->first() }}</p>
       @endif
+=======
+>>>>>>> e44f2f81e2289a83c2a3c63a81068004594d0027
 
       <section class="section-block">
         <div class="section-block__header">
           <h2 class="section-title">Plats & boissons</h2>
+<<<<<<< HEAD
           <details>
             <summary class="btn btn--gold-sm">+ Ajouter un plat</summary>
             <form action="{{ route('plat.store') }}" method="POST" class="form-card">
@@ -52,6 +56,13 @@
 
         <div class="card-list">
           @forelse($plats as $plat)
+=======
+          <button class="btn btn--gold-sm">+ Ajouter un plat</button>
+        </div>
+
+        <div class="card-list">
+          @forelse($plats ?? [] as $plat)
+>>>>>>> e44f2f81e2289a83c2a3c63a81068004594d0027
             <div class="menu-item">
               <div class="menu-item__info">
                 <strong>{{ $plat->nom }}</strong> <span class="muted">&bull; {{ ucfirst($plat->categorie ?? 'Plat') }} &bull; {{ number_format($plat->prix, 0, ',', ' ') }} F</span>
@@ -66,7 +77,12 @@
                 <span class="badge badge--{{ $plat->disponible ? 'gold' : 'red' }}">
                   {{ $plat->disponible ? 'Disponible' : 'Indisponible' }}
                 </span>
+<<<<<<< HEAD
                 <form action="{{ route('plat.delete', $plat->id_plat) }}" method="POST" style="display:inline;">
+=======
+                <button class="btn-text">Modifier</button>
+                <form action="{{ route('plat.delete', $plat->id_plat ?? $plat->id) }}" method="POST" style="display:inline;">
+>>>>>>> e44f2f81e2289a83c2a3c63a81068004594d0027
                   @csrf
                   @method('DELETE')
                   <button type="submit" class="btn-text btn-text--red">Supprimer</button>
@@ -74,7 +90,22 @@
               </div>
             </div>
           @empty
+<<<<<<< HEAD
             <p>Aucun plat enregistré.</p>
+=======
+            <div class="menu-item">
+              <div class="menu-item__info">
+                <strong>Jus de bissap</strong> <span class="muted">&bull; Boisson &bull; 800 F</span>
+                <p class="desc">Fait maison, servi bien frais</p>
+              </div>
+              <div class="menu-item__actions">
+                <span class="badge badge--black">Au menu du jour</span>
+                <span class="badge badge--gold">En attente</span>
+                <button class="btn-text">Modifier</button>
+                <button class="btn-text btn-text--red">Supprimer</button>
+              </div>
+            </div>
+>>>>>>> e44f2f81e2289a83c2a3c63a81068004594d0027
           @endforelse
         </div>
       </section>
@@ -86,6 +117,7 @@
         <form action="{{ route('promo.store') }}" method="POST" class="form-card">
           @csrf
           <div class="form-row">
+<<<<<<< HEAD
             <div><label>TITRE</label><input type="text" name="titre" required></div>
             <div><label>DESCRIPTION</label><input type="text" name="description"></div>
             <div><label>DÉBUT</label><input type="date" name="date_debut" required></div>
@@ -106,6 +138,15 @@
             <p>Aucune promotion enregistrée.</p>
           @endforelse
         </div>
+=======
+            <div><label>BADGE</label><input type="text" name="badge" placeholder="-20 %"></div>
+            <div><label>TITRE</label><input type="text" name="titre" required></div>
+            <div><label>DESCRIPTION</label><input type="text" name="description" required></div>
+            <div><label>VALIDITÉ</label><input type="text" name="validite" placeholder="Jusqu'au 15 oct."></div>
+          </div>
+          <button type="submit" class="btn btn--gold-sm">Ajouter la promotion</button>
+        </form>
+>>>>>>> e44f2f81e2289a83c2a3c63a81068004594d0027
       </section>
 
       <!-- Événements -->
@@ -116,6 +157,7 @@
           @csrf
           <div class="form-row">
             <div><label>TITRE</label><input type="text" name="titre" required></div>
+<<<<<<< HEAD
             <div><label>DESCRIPTION / LIEU</label><input type="text" name="description"></div>
             <div><label>DÉBUT</label><input type="date" name="date_debut" required></div>
             <div><label>FIN</label><input type="date" name="date_fin" required></div>
@@ -135,6 +177,14 @@
             <p>Aucun événement enregistré.</p>
           @endforelse
         </div>
+=======
+            <div><label>DATE</label><input type="text" name="date" placeholder="dd/mm/yyyy"></div>
+            <div><label>LIEU</label><input type="text" name="lieu" placeholder="Terrasse"></div>
+            <div><label>HEURE</label><input type="text" name="heure" placeholder="20h00"></div>
+          </div>
+          <button type="submit" class="btn btn--gold-sm">Ajouter l'événement</button>
+        </form>
+>>>>>>> e44f2f81e2289a83c2a3c63a81068004594d0027
       </section>
     </main>
   </div>

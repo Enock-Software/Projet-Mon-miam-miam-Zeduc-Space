@@ -132,6 +132,7 @@ class CommandeController extends Controller
     }
 
     //Fonction pour ajouter un plat dans une commande
+<<<<<<< HEAD
     public function ajouterPlat(Request $request, PanierService $panierService)
     {
         $utilisateur = Utilisateur::find(session('user_id'));
@@ -160,6 +161,35 @@ class CommandeController extends Controller
         }
 
         return back()->with('success', $plat->nom.' ajouté au panier avec succès !');
+=======
+    public function ajouterPlat(Request $request)
+    {
+        // Validation de l'ID du plat envoyé
+        $request->validate([
+            'plat_id' => 'required|integer',
+        ]);
+
+        // Exemple de logique :enregistrer le plat dans la session panier
+        $panier = session()->get('panier', []);
+        $platId = $request->input('plat_id');
+        //On récupère le plat pour avoir son nom exacte
+        $plat = Plat::find($platId); 
+        $nomPlat = $plat ? $plat->nom : 'le plat';
+
+        if (isset($panier[$platId])) {
+            $panier[$platId]['quantite']++;
+        } else {
+            $panier[$platId] = [
+                'id' => $platId,
+                'nom' => $nomPlat,
+                'quantite' => 1,
+            ];
+        }
+
+        session()->put('panier', $panier);
+
+        return back()->with('success', $nomPlat . ' ajouté au panier avec succès !');
+>>>>>>> e44f2f81e2289a83c2a3c63a81068004594d0027
     }
 
 

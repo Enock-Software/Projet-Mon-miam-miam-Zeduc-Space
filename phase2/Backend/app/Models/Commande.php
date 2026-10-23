@@ -31,6 +31,7 @@ class Commande extends Model
     ];
 
     public function paiement(){
+<<<<<<< HEAD
         return $this->hasOne(Paiement::class, 'id_commande', 'id_commande');
     }
 
@@ -43,5 +44,8 @@ class Commande extends Model
     {
         return $this->belongsToMany(Plat::class, 'contenir', 'id_commande', 'id_plat')
             ->withPivot('quantite', 'prix_unitaire');
+=======
+        return $this->hasMany(Paiement::class, 'id_commande', 'id_commande');
+>>>>>>> e44f2f81e2289a83c2a3c63a81068004594d0027
     }
 }

@@ -6,12 +6,16 @@ use Illuminate\Http\Request; //Pour récupérer les données saisies par l'utili
 use App\Models\Utilisateur;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\DB;
+<<<<<<< HEAD
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Illuminate\Support\Carbon;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 use Illuminate\Validation\Rule;
+=======
+use Illuminate\Support\Str;
+>>>>>>> e44f2f81e2289a83c2a3c63a81068004594d0027
 
 class UtilisateurController extends Controller
 {
@@ -90,6 +94,7 @@ class UtilisateurController extends Controller
      * Fonctions ajoutées pendant l'intégration du Frontend
      */
 
+<<<<<<< HEAD
     public function showConnexionForm()
     {
         return view('connexion', $this->reglesFidelite());
@@ -146,6 +151,40 @@ class UtilisateurController extends Controller
         return back()->with('error', 'Adresse e-mail ou mot de passe incorrect.');
     }
 
+=======
+    // CONNEXION
+    public function connexion(Request $request)
+    {
+        $request->validate([
+            'email' => 'required|email',
+            'mot_de_passe' => 'required'
+        ]);
+
+        // Recherche de l'utilisateur par e-mail
+        $user = Utilisateur::where('email', $request->email)->first();
+
+        // Vérification du mot de passe
+        if ($user && Hash::check($request->mot_de_passe, $user->mot_de_passe)) {
+            // Enregistrer la session utilisateur
+            session(['user_id' => $user->id_utilisateur, 'user_nom' => $user->nom, 'user_role' => $user->role]); //On stocke l'id, le nom ainsi que le rôle de l'utilsiateur qui se connecte ici
+            
+            //On redirige selon le rôle présent dans la BDD
+            switch ($user->role) {
+                case 'admin': //A faire plus tard, une fois les deux interfaces terminées
+                case 'gerant'://A faire plus tard, une fois les deux interfaces terminées
+                case 'employe':
+                    return redirect()->route('employe.dashboard')->with('success', 'Bienvenue dans l\'espace staff, ' . $user->nom . ' !');
+                
+                case 'etudiant':
+                default:
+                    return redirect()->route('accueil')->with('success', 'Bienvenue, ' . $user->nom . ' !');
+            }
+        }
+
+        return back()->with('error', 'Adresse e-mail ou mot de passe incorrect.');
+    }
+
+>>>>>>> e44f2f81e2289a83c2a3c63a81068004594d0027
     // INSCRIPTION ET GENERATION DU CODE PARRAINAGE
     //============================================
     /**
@@ -187,8 +226,13 @@ class UtilisateurController extends Controller
             'email' => 'required|email|unique:utilisateur,email',
             'telephone' => 'required|string',
             'mot_de_passe' => 'required|min:6|confirmed',
+<<<<<<< HEAD
             'role' => ['required', Rule::in(['etudiant'])],
             'code_parrainage' => ['nullable', 'string', 'max:20', Rule::exists('utilisateur', 'code_parrainage')],
+=======
+            'role' => 'required|string',
+            'code_parrainage' => 'nullable|string', // Code du parrain (ami)
+>>>>>>> e44f2f81e2289a83c2a3c63a81068004594d0027
         ]);
 
         // Recherche du parrain si un code a été renseigné
@@ -203,6 +247,7 @@ class UtilisateurController extends Controller
         // Création de l'utilisateur
         $nomComplet = trim($request->prenom . ' ' . $request->nom);
 
+<<<<<<< HEAD
         $user = DB::transaction(function () use ($nomComplet, $request, $parrain, $monCodeUnique) {
             $nouvelUtilisateur = Utilisateur::create([
                 'nom' => $nomComplet,
@@ -231,6 +276,26 @@ class UtilisateurController extends Controller
         session(['user_id' => $user->id_utilisateur, 'user_nom' => $user->nom, 'user_role' => $user->role]);
 
         return redirect()->route('etudiant.index')->with('success', "Compte créé ! Votre code de parrainage attribué est : $monCodeUnique");
+=======
+        $user = Utilisateur::create([
+            'nom' => $nomComplet,
+            'email' => $request->email,
+            'telephone' => $request->telephone,
+            'mot_de_passe' => Hash::make($request->mot_de_passe),
+            'role' => $request->role,
+            'points_fidelite' => $parrain ? 5 : 0, // Bonus de bienvenue si parrainé
+            'code_parrainage' => $monCodeUnique,   // Son propre code généré au format 3L1C1L1C
+        ]);
+
+        // Attribution des points au parrain s'il existe
+        if ($parrain) {
+            $parrain->increment('points_fidelite', 15);
+        }
+
+        session(['user_id' => $user->id_utilisateur, 'user_nom' => $user->nom]);
+
+        return redirect()->route('login')->with('success', "Compte créé ! Votre code de parrainage attribué est : $monCodeUnique");
+>>>>>>> e44f2f81e2289a83c2a3c63a81068004594d0027
     }
 
     // ==========================================
@@ -358,6 +423,7 @@ class UtilisateurController extends Controller
     public function sendResetLinkEmail(Request $request)
     {
         $request->validate([
+<<<<<<< HEAD
             'email' => ['required', 'email'],
         ]);
 
@@ -400,11 +466,22 @@ class UtilisateurController extends Controller
 
         return redirect()->route('password.email.sent')
             ->with('status', 'Si un compte correspond à cette adresse, un lien de réinitialisation vient d’être envoyé.');
+=======
+            'email' => 'required|email|exists:utilisateur,email'
+        ]);
+
+        // On stocke l'email en session pour pouvoir le renvoyer si besoin
+        session(['reset_email' => $request->email]);
+
+        //On redirige vers la vue email-sent.blade.php
+        return view('email-sent');
+>>>>>>> e44f2f81e2289a83c2a3c63a81068004594d0027
     }
 
     //On affiche le formulaire de création d'un nouveau mot de passe après clic sur le lien
     public function showResetForm(Request $request, $token = null)
     {
+<<<<<<< HEAD
         $email = Str::lower((string) $request->query('email'));
         $reset = DB::table('utilisateur_password_reset_tokens')->where('email', $email)->first();
         if (! $reset || ! Hash::check((string) $token, $reset->token)
@@ -415,12 +492,16 @@ class UtilisateurController extends Controller
         }
 
         return view('reset-password', compact('token', 'email'));
+=======
+        return view('reset-password', ['token' => $token]);
+>>>>>>> e44f2f81e2289a83c2a3c63a81068004594d0027
     }
 
     // Traite la mise à jour effective du mot de passe en BDD
     public function resetPassword(Request $request)
     {
         $request->validate([
+<<<<<<< HEAD
             'email' => ['required', 'email'],
             'token' => ['required', 'string'],
             'password' => ['required', 'string', 'min:8', 'confirmed', 'regex:/[A-Z]/', 'regex:/\d/'],
@@ -459,6 +540,17 @@ class UtilisateurController extends Controller
 
         if ($request->expectsJson()) {
             return response()->json(['message' => 'Votre mot de passe a été mis à jour avec succès.']);
+=======
+            'email' => 'required|email|exists:utilisateur,email',
+            'password' => 'required|min:8|confirmed',
+        ]);
+
+        $user = Utilisateur::where('email', $request->email)->first();
+        if ($user) {
+            $user->update([
+                'mot_de_passe' => Hash::make($request->password)
+            ]);
+>>>>>>> e44f2f81e2289a83c2a3c63a81068004594d0027
         }
 
         return redirect()->route('connexion')->with('success', 'Votre mot de passe a été mis à jour avec succès.');

@@ -77,7 +77,11 @@
             </div>
 
             <div class="tip-box">
+<<<<<<< HEAD
                 <span>★</span> <strong>Astuce :</strong> {{ $pointsPourReduction }} points = {{ number_format($montantReduction, 0, ',', ' ') }} F offerts sur votre prochaine commande
+=======
+                <span>★</span> <strong>Astuce :</strong> 15 points = 1000F offerts sur votre prochaine commande
+>>>>>>> e44f2f81e2289a83c2a3c63a81068004594d0027
             </div>
         </div>
     </div>

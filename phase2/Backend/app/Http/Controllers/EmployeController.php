@@ -5,15 +5,19 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Commande;
 use App\Models\Plat;
+<<<<<<< HEAD
 use App\Models\Reclamation;
 use App\Models\Utilisateur;
 use App\Models\Offre;
 use Illuminate\Http\RedirectResponse;
+=======
+>>>>>>> e44f2f81e2289a83c2a3c63a81068004594d0027
 
 class EmployeController extends Controller
 {
     public function dashboard()
     {
+<<<<<<< HEAD
         $employe = $this->employeConnecte();
         if ($employe instanceof RedirectResponse) {
             return $employe;
@@ -43,10 +47,18 @@ class EmployeController extends Controller
             'reclamationsEnAttente',
             'reclamationsCount'
         ));
+=======
+        $commandesAValider = Commande::where('statut', 'en_attente')->get();
+        $commandesJourCount = Commande::whereDate('date_commande', now())->count();
+        $caJour = Commande::whereDate('date_commande', now())->sum('montant_total');
+
+        return view('employe.dashboard', compact('commandesAValider', 'commandesJourCount', 'caJour'));
+>>>>>>> e44f2f81e2289a83c2a3c63a81068004594d0027
     }
 
     public function commandes(Request $request)
     {
+<<<<<<< HEAD
         $employe = $this->employeConnecte();
         if ($employe instanceof RedirectResponse) {
             return $employe;
@@ -90,10 +102,20 @@ class EmployeController extends Controller
         $commande->update($miseAJour);
 
         return back()->with('success', 'Le statut de la commande a été mis à jour.');
+=======
+        $query = Commande::query();
+        if ($request->has('statut')) {
+            $query->where('statut', $request->statut);
+        }
+        $commandes = $query->latest('date_commande')->get();
+
+        return view('employe.commandes', compact('commandes'));
+>>>>>>> e44f2f81e2289a83c2a3c63a81068004594d0027
     }
 
     public function gestionMenu()
     {
+<<<<<<< HEAD
         $employe = $this->employeConnecte();
         if ($employe instanceof RedirectResponse) {
             return $employe;
@@ -104,10 +126,15 @@ class EmployeController extends Controller
         $evenements = Offre::where('type', 'evenement')->latest('date_debut')->get();
 
         return view('employe.gestion-menu', compact('employe', 'plats', 'promotions', 'evenements'));
+=======
+        $plats = Plat::all();
+        return view('employe.gestion-menu', compact('plats'));
+>>>>>>> e44f2f81e2289a83c2a3c63a81068004594d0027
     }
 
     public function reclamations()
     {
+<<<<<<< HEAD
         $employe = $this->employeConnecte();
         if ($employe instanceof RedirectResponse) {
             return $employe;
@@ -118,10 +145,14 @@ class EmployeController extends Controller
             ->paginate(20);
 
         return view('employe.reclamations', compact('employe', 'reclamations'));
+=======
+        return view('employe.reclamations');
+>>>>>>> e44f2f81e2289a83c2a3c63a81068004594d0027
     }
 
     public function statistiques()
     {
+<<<<<<< HEAD
         $employe = $this->employeConnecte();
         if ($employe instanceof RedirectResponse) {
             return $employe;
@@ -149,5 +180,8 @@ class EmployeController extends Controller
         }
 
         return $utilisateur;
+=======
+        return view('employe.statistiques');
+>>>>>>> e44f2f81e2289a83c2a3c63a81068004594d0027
     }
 }

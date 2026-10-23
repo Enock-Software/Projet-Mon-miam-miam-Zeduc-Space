@@ -20,6 +20,7 @@
         <p class="page-header__subtitle">Traitez les demandes des étudiants.</p>
       </header>
 
+<<<<<<< HEAD
       @if (session('success'))
         <p role="status">{{ session('success') }}</p>
       @endif
@@ -55,6 +56,36 @@
         <section class="reclamation-list-card">Aucune réclamation enregistrée.</section>
       @endforelse
       {{ $reclamations->links() }}
+=======
+      <section class="reclamation-list-card">
+        <h2 class="reclamation-list-card__title">En attente (3)</h2>
+
+        <div class="reclamation-item">
+          <div>
+            <strong>Commande n°209</strong>
+            <p class="desc">Plat froid &bull; Brice I.</p>
+          </div>
+          <span class="badge badge--gold">En attente</span>
+        </div>
+      </section>
+
+      <section class="reclamation-detail-card">
+        <h2 class="reclamation-detail-card__title">Commande n°209</h2>
+        <p class="motif">Motif : plat froid à la livraison</p>
+        <p class="quote">&laquo; Mon poulet DG est arrivé froid, je voudrais une compensation. &raquo;</p>
+
+        <form class="response-form" action="{{ route('employe.reclamation.repondre') }}" method="POST">
+          @csrf
+          <label>VOTRE RÉPONSE</label>
+          <textarea name="reponse" placeholder="Écrivez votre réponse à l'étudiant..."></textarea>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn--gold">Valider</button>
+            <button type="button" class="btn btn--outline-red">Rejeter</button>
+          </div>
+        </form>
+      </section>
+>>>>>>> e44f2f81e2289a83c2a3c63a81068004594d0027
     </main>
   </div>
 

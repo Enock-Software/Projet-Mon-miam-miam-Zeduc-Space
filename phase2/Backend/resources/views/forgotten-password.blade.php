@@ -36,17 +36,24 @@
         <p class="auth-form__subtitle">Entrez l'adresse e-mail de votre compte. Si elle existe, vous recevrez un lien de réinitialisation.</p>
       </div>
 
+<<<<<<< HEAD
       @if ($errors->any())
         <div role="alert" style="color: red; font-size: 13px; margin-top: 15px;">
           {{ $errors->first() }}
         </div>
       @endif
 
+=======
+>>>>>>> e44f2f81e2289a83c2a3c63a81068004594d0027
       <form action="{{ route('password.email') }}" method="POST">
         @csrf
         <div class="form-group" style="margin-top: 20px;">
           <label class="form-label">Adresse e-mail</label>
+<<<<<<< HEAD
           <input type="email" name="email" class="form-input" placeholder="prénom.nom@ucac-icam.com" value="{{ old('email') }}" required>
+=======
+          <input type="email" name="email" class="form-input" placeholder="prénom.nom@ucac-icam.com" required>
+>>>>>>> e44f2f81e2289a83c2a3c63a81068004594d0027
         </div>
         <button type="submit" class="btn-submit" style="margin-top: 15px;">Envoyer le lien</button>
       </form>

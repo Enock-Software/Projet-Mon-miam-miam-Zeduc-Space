@@ -44,7 +44,21 @@
         </div>
       @endif
 
+<<<<<<< HEAD
       <a href="{{ route('password.request') }}" class="btn-outline-white" style="width: 100%; text-align: center; display: block; text-decoration: none;">Demander un nouveau lien</a>
+=======
+      <div class="email-sent-actions">
+        <!-- Lien "J'ai cliqué sur le lien" qui vérifie l'action et redirige vers le formulaire de nouveau mot de passe -->
+        <a href="{{ route('password.reset.form', ['token' => 'demo-token']) }}" class="btn-submit" style="text-align: center; display: block; text-decoration: none;">J'ai cliqué sur le lien</a>
+        
+        <!-- Formulaire pour renvoyer le lien si besoin -->
+        <form action="{{ route('password.email') }}" method="POST" style="margin-top: 10px;">
+          @csrf
+          <input type="hidden" name="email" value="{{ session('reset_email') }}">
+          <button type="submit" class="btn-outline-white" style="width: 100%; cursor: pointer;">Renvoyer le lien</button>
+        </form>
+      </div>
+>>>>>>> e44f2f81e2289a83c2a3c63a81068004594d0027
 
       <a href="{{ route('connexion') }}" class="auth-form__back">&larr; Retour à la connexion</a>
 

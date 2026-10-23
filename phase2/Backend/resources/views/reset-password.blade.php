@@ -34,7 +34,11 @@
       <div class="auth-form__header">
         <div class="auth-form__tag">NOUVEAU MOT DE PASSE</div>
         <h1 class="auth-form__title">Créer un nouveau mot<br>de passe</h1>
+<<<<<<< HEAD
         <p class="auth-form__subtitle">Ce lien expire 60 minutes après son envoi.</p>
+=======
+        <p class="auth-form__subtitle">Lien valide &ndash; expire dans 28 min.</p>
+>>>>>>> e44f2f81e2289a83c2a3c63a81068004594d0027
       </div>
 
       @if ($errors->any())
@@ -50,7 +54,11 @@
       <form action="{{ route('password.update') }}" method="POST">
         @csrf
         <input type="hidden" name="token" value="{{ $token ?? '' }}">
+<<<<<<< HEAD
         <input type="hidden" name="email" value="{{ $email }}">
+=======
+        <input type="hidden" name="email" value="{{ request('email') }}">
+>>>>>>> e44f2f81e2289a83c2a3c63a81068004594d0027
 
         <div class="form-group">
           <label class="form-label">NOUVEAU MOT DE PASSE</label>
