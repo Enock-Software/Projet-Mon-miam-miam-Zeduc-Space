@@ -13,6 +13,7 @@ class Reclamation extends Model
     protected $table = 'reclamation';
 
     protected $primaryKey = 'id_reclamation';
+    public $timestamps = false;
 
     // Les colonnes modifiables de la table plat
     protected $fillable = [
@@ -29,4 +30,14 @@ class Reclamation extends Model
         'decision',
         'date_decision'
     ];
+
+    public function commande()
+    {
+        return $this->belongsTo(Commande::class, 'id_commande', 'id_commande');
+    }
+
+    public function utilisateur()
+    {
+        return $this->belongsTo(Utilisateur::class, 'id_utilisateur', 'id_utilisateur');
+    }
 }

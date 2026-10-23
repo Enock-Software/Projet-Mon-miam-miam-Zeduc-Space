@@ -44,17 +44,7 @@
         </div>
       @endif
 
-      <div class="email-sent-actions">
-        <!-- Lien "J'ai cliqué sur le lien" qui vérifie l'action et redirige vers le formulaire de nouveau mot de passe -->
-        <a href="{{ route('password.reset.form', ['token' => 'demo-token']) }}" class="btn-submit" style="text-align: center; display: block; text-decoration: none;">J'ai cliqué sur le lien</a>
-        
-        <!-- Formulaire pour renvoyer le lien si besoin -->
-        <form action="{{ route('password.email') }}" method="POST" style="margin-top: 10px;">
-          @csrf
-          <input type="hidden" name="email" value="{{ session('reset_email') }}">
-          <button type="submit" class="btn-outline-white" style="width: 100%; cursor: pointer;">Renvoyer le lien</button>
-        </form>
-      </div>
+      <a href="{{ route('password.request') }}" class="btn-outline-white" style="width: 100%; text-align: center; display: block; text-decoration: none;">Demander un nouveau lien</a>
 
       <a href="{{ route('connexion') }}" class="auth-form__back">&larr; Retour à la connexion</a>
 

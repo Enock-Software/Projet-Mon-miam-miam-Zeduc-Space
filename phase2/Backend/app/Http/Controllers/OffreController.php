@@ -4,9 +4,47 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Offre;
+use App\Models\Utilisateur;
+use Illuminate\Http\RedirectResponse;
 
 class OffreController extends Controller
 {
+    public function storePromotion(Request $request): RedirectResponse
+    {
+        return $this->storeFromEmploye($request, 'promotion');
+    }
+
+    public function storeEvenement(Request $request): RedirectResponse
+    {
+        return $this->storeFromEmploye($request, 'evenement');
+    }
+
+    private function storeFromEmploye(Request $request, string $type): RedirectResponse
+    {
+        $employe = Utilisateur::find(session('user_id'));
+        if (! $employe || ! in_array($employe->role, ['employe', 'gerant', 'admin'], true)) {
+            return redirect()->route('connexion')->with('error', 'Veuillez vous connecter avec un compte employé.');
+        }
+
+        $donnees = $request->validate([
+            'titre' => ['required', 'string', 'max:150'],
+            'description' => ['nullable', 'string'],
+            'date_debut' => ['required', 'date'],
+            'date_fin' => ['required', 'date', 'after_or_equal:date_debut'],
+        ]);
+
+        Offre::create([
+            'titre' => $donnees['titre'],
+            'description' => $donnees['description'] ?? null,
+            'type' => $type,
+            'date_debut' => $donnees['date_debut'],
+            'date_fin' => $donnees['date_fin'],
+            'points_a_gagner' => 0,
+        ]);
+
+        return redirect()->route('employe.gestion-menu')->with('success', 'L’offre a été enregistrée.');
+    }
+
     // ==========================================
     // 1. FONCTIONS MÉTIERS SPÉCIFIQUES
     // ==========================================

@@ -4,10 +4,68 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Reclamation;
+use App\Models\Utilisateur;
 use App\Models\Commentaire;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Validation\Rule;
 
 class ReclamationController extends Controller
 {
+    public function store(Request $request): RedirectResponse
+    {
+        $utilisateur = Utilisateur::find(session('user_id'));
+        if (! $utilisateur) {
+            return redirect()->route('connexion')->with('error', 'Veuillez vous connecter pour déposer une réclamation.');
+        }
+
+        $donnees = $request->validate([
+            'id_commande' => [
+                'nullable',
+                'integer',
+                Rule::exists('commande', 'id_commande')
+                    ->where('id_utilisateur', $utilisateur->id_utilisateur),
+            ],
+            'objet' => ['required', 'string', 'max:150'],
+            'description' => ['required', 'string', 'max:5000'],
+        ]);
+
+        Reclamation::create([
+            'id_utilisateur' => $utilisateur->id_utilisateur,
+            'id_commande' => $donnees['id_commande'] ?? null,
+            'objet' => $donnees['objet'],
+            'description' => $donnees['description'],
+            'statut' => 'en_attente',
+            'date_reclamation' => now(),
+        ]);
+
+        return redirect()->route('etudiant.reclamations')->with('success', 'Votre réclamation a été envoyée.');
+    }
+
+    public function repondreDepuisEspaceEmploye(Request $request): RedirectResponse
+    {
+        $employe = Utilisateur::find(session('user_id'));
+        if (! $employe || ! in_array($employe->role, ['employe', 'gerant', 'admin'], true)) {
+            return redirect()->route('connexion')->with('error', 'Veuillez vous connecter avec un compte employé.');
+        }
+
+        $donnees = $request->validate([
+            'id_reclamation' => ['required', 'integer', Rule::exists('reclamation', 'id_reclamation')],
+            'reponse' => ['required', 'string', 'max:5000'],
+        ]);
+
+        $reclamation = Reclamation::where('id_reclamation', $donnees['id_reclamation'])
+            ->whereIn('statut', ['en_attente', 'en_cours'])
+            ->firstOrFail();
+        $reclamation->update([
+            'id_employe' => $employe->id_utilisateur,
+            'reponse' => $donnees['reponse'],
+            'date_reponse' => now(),
+            'statut' => 'en_cours',
+        ]);
+
+        return redirect()->route('employe.reclamations')->with('success', 'La réponse a été enregistrée.');
+    }
+
     // ==========================================
     // 1. FONCTIONS MÉTIERS SPÉCIFIQUES
     // ==========================================

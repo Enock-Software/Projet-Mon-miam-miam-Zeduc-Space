@@ -60,7 +60,7 @@
 
       <div class="hero-right">
         @if($platDuJour)
-          <div class="dish-card-featured" @if(!empty($platDuJour->image)) style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.7)), url('{{ asset('images/' . basename($platDuJour->image)) }}'); background-size: cover; background-position: center;" @endif>
+          <div class="dish-card-featured" @if($platDuJour->image_url) style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.7)), url('{{ $platDuJour->image_url }}'); background-size: cover; background-position: center;" @endif>
             <div class="featured-badge">PLAT DU JOUR</div>
             <div class="featured-content">
               <h2 class="featured-title">{{ $platDuJour->nom }}</h2>
@@ -68,20 +68,15 @@
               <div class="featured-price">{{ number_format($platDuJour->prix, 0, ',', ' ') }} F</div>
               <form action="{{ route('commande.ajouter') }}" method="POST">
                 @csrf
-                <input type="hidden" name="plat_id" value="{{ $platDuJour->id_plat ?? $platDuJour->id }}">
+                <input type="hidden" name="plat_id" value="{{ $platDuJour->id_plat }}">
                 <button type="submit" class="btn-add">+ Ajouter</button>
               </form>
             </div>
           </div>
         @else
-          <div class="dish-card-featured" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.7)), url('{{ asset('images/poulet-dg.jpeg') }}'); background-size: cover; background-position: center;">
+          <div class="dish-card-featured">
             <div class="featured-badge">PLAT DU JOUR</div>
-            <div class="featured-content">
-              <h2 class="featured-title">Poulet DG</h2>
-              <p class="featured-subtitle">Riz, plantain mûr, légumes de saison</p>
-              <div class="featured-price">2 000 F</div>
-              <button class="btn-add">+ Ajouter</button>
-            </div>
+            <div class="featured-content"><p>Aucun plat du jour n’est disponible.</p></div>
           </div>
         @endif
       </div>
@@ -111,7 +106,7 @@
                 @if($item->disponible ?? true)
                   <form action="{{ route('commande.ajouter') }}" method="POST" style="display:inline;">
                     @csrf
-                    <input type="hidden" name="plat_id" value="{{ $item->id_plat ?? $item->id }}">
+                    <input type="hidden" name="plat_id" value="{{ $item->id_plat }}">
                     <button type="submit" class="btn-circle">+</button>
                   </form>
                 @else
@@ -119,21 +114,12 @@
                 @endif
               </div>
             </div>
-            <div class="menu-card-img" style="background-image: url('{{ asset('images/' . basename($item->image ?? 'ndole.jpeg')) }}');"></div>
+            @if ($item->image_url)
+              <div class="menu-card-img" style="background-image: url('{{ $item->image_url }}');"></div>
+            @endif
           </div>
         @empty
-          <div class="menu-card">
-            <div class="menu-card-info">
-              <span class="badge">PLAT</span>
-              <h3>Ndolé</h3>
-              <p>Arachides, crevettes, bœuf, plantain</p>
-              <div class="price-action">
-                <span class="price">1 000 F</span>
-                <button class="btn-circle">+</button>
-              </div>
-            </div>
-            <div class="menu-card-img" style="background-image: url('{{ asset('images/ndole.jpeg') }}');"></div>
-          </div>
+          <p>Aucun plat disponible pour le moment.</p>
         @endforelse
       </div>
     </section>
@@ -153,24 +139,13 @@
       <div class="promo-cards">
         @forelse($promotions as $promo)
           <div class="promo-card">
-            <div class="promo-badge">{{ $promo->reduction_valeur ?? '-20%' }}</div>
+            <div class="promo-badge">Promotion</div>
             <h3>{{ $promo->titre }}</h3>
             <p>{{ $promo->description }}</p>
-            <span class="promo-date">{{ $promo->date_expiration ?? '' }}</span>
+            <span class="promo-date">Jusqu’au {{ \Carbon\Carbon::parse($promo->date_fin)->format('d/m/Y') }}</span>
           </div>
         @empty
-          <div class="promo-card">
-            <div class="promo-badge">-20 %</div>
-            <h3>Happy Hour Étudiant</h3>
-            <p>Sur tous les plats entre 14h et 17h.</p>
-            <span class="promo-date">Jusqu'au 15 oct.</span>
-          </div>
-          <div class="promo-card">
-            <div class="promo-badge">-15 %</div>
-            <h3>Menu Duo</h3>
-            <p>Deux plats + deux boissons à partager.</p>
-            <span class="promo-date">Jusqu'au 31 oct.</span>
-          </div>
+          <p>Aucune promotion active.</p>
         @endforelse
       </div>
     </section>
@@ -186,27 +161,17 @@
         @forelse($evenements as $evt)
           <div class="event-item">
             <div class="event-date">
-              <span class="day">{{ \Carbon\Carbon::parse($evt->date_event ?? now())->format('d') }}</span>
-              <span class="month">{{ strtoupper(\Carbon\Carbon::parse($evt->date_event ?? now())->translatedFormat('M')) }}</span>
+              <span class="day">{{ \Carbon\Carbon::parse($evt->date_debut)->format('d') }}</span>
+              <span class="month">{{ strtoupper(\Carbon\Carbon::parse($evt->date_debut)->translatedFormat('M')) }}</span>
             </div>
             <div class="event-details">
               <h4>{{ $evt->titre }}</h4>
-              <p>{{ $evt->lieu ?? 'Terrasse' }}</p>
+              <p>{{ $evt->description }}</p>
             </div>
-            <div class="event-time">{{ \Carbon\Carbon::parse($evt->date_event ?? now())->format('H\hi') }}</div>
+            <div class="event-time">{{ \Carbon\Carbon::parse($evt->date_debut)->format('H\hi') }}</div>
           </div>
         @empty
-          <div class="event-item">
-            <div class="event-date">
-              <span class="day">12</span>
-              <span class="month">OCT</span>
-            </div>
-            <div class="event-details">
-              <h4>Soirée Champions League</h4>
-              <p>Terrasse &ndash; Écran Géant</p>
-            </div>
-            <div class="event-time">20h00</div>
-          </div>
+          <p>Aucun événement à venir.</p>
         @endforelse
       </div>
     </section>

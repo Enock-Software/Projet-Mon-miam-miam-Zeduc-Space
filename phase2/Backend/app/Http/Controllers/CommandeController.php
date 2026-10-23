@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Commande;
 use App\Models\Plat;
 use App\Models\Utilisateur;
+use App\Services\PanierService;
 use Illuminate\Support\Facades\DB;
 
 class CommandeController extends Controller
@@ -131,33 +132,34 @@ class CommandeController extends Controller
     }
 
     //Fonction pour ajouter un plat dans une commande
-    public function ajouterPlat(Request $request)
+    public function ajouterPlat(Request $request, PanierService $panierService)
     {
-        // Validation de l'ID du plat envoyé
-        $request->validate([
+        $utilisateur = Utilisateur::find(session('user_id'));
+        if (! $utilisateur) {
+            if ($request->expectsJson()) {
+                return response()->json(['message' => 'Veuillez vous connecter pour ajouter un plat au panier.'], 401);
+            }
+
+            return redirect()->route('connexion')->with('error', 'Veuillez vous connecter pour ajouter un plat au panier.');
+        }
+
+        $donnees = $request->validate([
             'plat_id' => 'required|integer',
         ]);
 
-        // Exemple de logique :enregistrer le plat dans la session panier
-        $panier = session()->get('panier', []);
-        $platId = $request->input('plat_id');
-        //On récupère le plat pour avoir son nom exacte
-        $plat = Plat::find($platId); 
-        $nomPlat = $plat ? $plat->nom : 'le plat';
+        $plat = Plat::where('id_plat', $donnees['plat_id'])
+            ->where('disponible', 1)
+            ->firstOrFail();
+        $nombreArticles = $panierService->ajouter($utilisateur, (int) $plat->id_plat);
 
-        if (isset($panier[$platId])) {
-            $panier[$platId]['quantite']++;
-        } else {
-            $panier[$platId] = [
-                'id' => $platId,
-                'nom' => $nomPlat,
-                'quantite' => 1,
-            ];
+        if ($request->expectsJson()) {
+            return response()->json([
+                'message' => $plat->nom.' ajouté au panier.',
+                'nombre_articles' => $nombreArticles,
+            ]);
         }
 
-        session()->put('panier', $panier);
-
-        return back()->with('success', $nomPlat . ' ajouté au panier avec succès !');
+        return back()->with('success', $plat->nom.' ajouté au panier avec succès !');
     }
 
 

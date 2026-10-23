@@ -39,6 +39,6 @@ class Utilisateur extends Model
     // Définition des relations (par exemple, un utilisateur a plusieurs commandes)
     public function commandes()
     {
-        return $this->hasMany(Commande::class, 'utilisateur_id');
+        return $this->hasMany(Commande::class, 'id_utilisateur', 'id_utilisateur');
     }
 }

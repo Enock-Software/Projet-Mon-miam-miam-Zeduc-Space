@@ -11,6 +11,7 @@ class Participer extends Model
 
     // Précise le nom exact de la table dans la base de données
     protected $table = 'participer';
+    public $timestamps = false;
 
     // Les colonnes modifiables de la table plat
     protected $fillable = [

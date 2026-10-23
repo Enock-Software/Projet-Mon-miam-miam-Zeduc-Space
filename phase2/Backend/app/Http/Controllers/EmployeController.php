@@ -5,42 +5,135 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Commande;
 use App\Models\Plat;
+use App\Models\Reclamation;
+use App\Models\Utilisateur;
+use App\Models\Offre;
+use Illuminate\Http\RedirectResponse;
 
 class EmployeController extends Controller
 {
     public function dashboard()
     {
         $commandesAValider = Commande::where('statut', 'en_attente')->get();
+        $commandesAValiderCount = Commande::where('statut', 'en_attente')->count();
         $commandesJourCount = Commande::whereDate('date_commande', now())->count();
         $caJour = Commande::whereDate('date_commande', now())->sum('montant_total');
+        $reclamationsCount = \App\Models\Reclamation::whereIn('statut', ['en_attente', 'en_cours'])->count();
+        $reclamationsEnAttente = \App\Models\Reclamation::whereIn('statut', ['en_attente', 'en_cours'])->take(5)->get();
 
-        return view('employe.dashboard', compact('commandesAValider', 'commandesJourCount', 'caJour'));
+        return view('employe.dashboard', compact(
+            'commandesAValider', 
+            'commandesAValiderCount', 
+            'commandesJourCount', 
+            'caJour', 
+            'reclamationsCount', 
+            'reclamationsEnAttente'
+        ));
     }
 
     public function commandes(Request $request)
     {
-        $query = Commande::query();
-        if ($request->has('statut')) {
-            $query->where('statut', $request->statut);
+        $employe = $this->employeConnecte();
+        if ($employe instanceof RedirectResponse) {
+            return $employe;
         }
-        $commandes = $query->latest('date_commande')->get();
 
-        return view('employe.commandes', compact('commandes'));
+        $donnees = $request->validate([
+            'statut' => ['nullable', 'in:en_attente,validee,en_preparation,livree,annulee'],
+        ]);
+        $query = Commande::with(['utilisateur', 'plats']);
+        if (! empty($donnees['statut'])) {
+            $query->where('statut', $donnees['statut']);
+        }
+        $commandes = $query->latest('date_commande')->paginate(20)->withQueryString();
+
+        return view('employe.commandes', compact('employe', 'commandes'));
+    }
+
+    public function changerStatutCommande(Request $request, int $id): RedirectResponse
+    {
+        $employe = $this->employeConnecte();
+        if ($employe instanceof RedirectResponse) {
+            return $employe;
+        }
+
+        $donnees = $request->validate([
+            'statut' => ['required', 'in:en_preparation,livree'],
+        ]);
+
+        $commande = Commande::findOrFail($id);
+        $transitionValide = ($commande->statut === 'en_attente' && $donnees['statut'] === 'en_preparation')
+            || ($commande->statut === 'en_preparation' && $donnees['statut'] === 'livree');
+        if (! $transitionValide) {
+            return back()->with('error', 'Cette commande ne peut pas passer à ce statut.');
+        }
+
+        $miseAJour = ['statut' => $donnees['statut']];
+        if ($donnees['statut'] === 'en_preparation') {
+            $miseAJour['id_validateur'] = $employe->id_utilisateur;
+            $miseAJour['date_validation'] = now();
+        }
+        $commande->update($miseAJour);
+
+        return back()->with('success', 'Le statut de la commande a été mis à jour.');
     }
 
     public function gestionMenu()
     {
+        $employe = $this->employeConnecte();
+        if ($employe instanceof RedirectResponse) {
+            return $employe;
+        }
+
         $plats = Plat::all();
-        return view('employe.gestion-menu', compact('plats'));
+        $promotions = Offre::where('type', 'promotion')->latest('date_debut')->get();
+        $evenements = Offre::where('type', 'evenement')->latest('date_debut')->get();
+
+        return view('employe.gestion-menu', compact('employe', 'plats', 'promotions', 'evenements'));
     }
 
     public function reclamations()
     {
-        return view('employe.reclamations');
+        $employe = $this->employeConnecte();
+        if ($employe instanceof RedirectResponse) {
+            return $employe;
+        }
+
+        $reclamations = Reclamation::with(['utilisateur', 'commande'])
+            ->latest('date_reclamation')
+            ->paginate(20);
+
+        return view('employe.reclamations', compact('employe', 'reclamations'));
     }
 
     public function statistiques()
     {
-        return view('employe.statistiques');
+        $employe = $this->employeConnecte();
+        if ($employe instanceof RedirectResponse) {
+            return $employe;
+        }
+
+        $commandesJourCount = Commande::whereDate('date_commande', today())->count();
+        $caJour = Commande::whereDate('date_commande', today())->sum('montant_total');
+        $commandesParStatut = Commande::selectRaw('statut, COUNT(*) as total')
+            ->groupBy('statut')
+            ->pluck('total', 'statut');
+
+        return view('employe.statistiques', compact(
+            'employe',
+            'commandesJourCount',
+            'caJour',
+            'commandesParStatut'
+        ));
+    }
+
+    private function employeConnecte(): Utilisateur|RedirectResponse
+    {
+        $utilisateur = Utilisateur::find(session('user_id'));
+        if (! $utilisateur || ! in_array($utilisateur->role, ['employe', 'gerant', 'admin'], true)) {
+            return redirect()->route('connexion')->with('error', 'Veuillez vous connecter avec un compte employé.');
+        }
+
+        return $utilisateur;
     }
 }

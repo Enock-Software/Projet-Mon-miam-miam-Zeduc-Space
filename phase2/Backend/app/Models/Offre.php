@@ -13,6 +13,7 @@ class Offre extends Model
     protected $table = 'offre';
 
     protected $primaryKey = 'id_offre';
+    public $timestamps = false;
 
     // Les colonnes modifiables de la table plat
     protected $fillable = [

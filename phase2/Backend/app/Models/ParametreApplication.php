@@ -13,6 +13,7 @@ class ParametreApplication extends Model
     protected $table = 'parametre_application';
 
     protected $primaryKey = 'id_parametre';
+    public $timestamps = false;
 
     // Les colonnes modifiables de la table plat
     protected $fillable = [

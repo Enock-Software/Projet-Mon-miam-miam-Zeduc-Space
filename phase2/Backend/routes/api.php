@@ -10,7 +10,6 @@ use App\Http\Controllers\CommentaireController;
 use App\Http\Controllers\PaiementController;
 use App\Http\Controllers\OffreController;
 use App\Http\Controllers\ReclamationController;
-use App\Http\Controllers\PasswordResetController;
 use App\Models\Paiement;
 
 /*
@@ -94,7 +93,7 @@ Route::post('/commandes/{id}/payer', [PaiementController::class, 'traiterPaiemen
 Route::post('/commandes/{id}/paiement/valider', [PaiementController::class, 'confirmerReceptionPaiement']);
 
 // Route pour demander l'envoi du lien de réinitialisation
-Route::post('/password/email', [PasswordResetController::class, 'sendResetLink']);
+Route::post('/password/email', [UtilisateurController::class, 'sendResetLinkEmail']);
 
 // Route pour soumettre le nouveau mot de passe avec le token
-Route::post('/password/reset', [PasswordResetController::class, 'resetPassword']);
+Route::post('/password/reset', [UtilisateurController::class, 'resetPassword']);

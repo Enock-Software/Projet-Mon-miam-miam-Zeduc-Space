@@ -29,13 +29,13 @@
 
         <div class="stat-card">
           <div class="stat-card__tag">À VALIDER</div>
-          <div class="stat-card__value">{{ $commandesAValiderCount ?? 2 }}</div>
+          <div class="stat-card__value">{{ $commandesAValiderCount }}</div>
           <a href="{{ route('employe.commandes') }}" class="stat-card__link">Voir les commandes &rarr;</a>
         </div>
 
         <div class="stat-card">
           <div class="stat-card__tag">RÉCLAMATIONS EN ATTENTE</div>
-          <div class="stat-card__value">{{ $reclamationsCount ?? 0 }}</div>
+          <div class="stat-card__value">{{ $reclamationsCount }}</div>
           <a href="{{ route('employe.reclamations') }}" class="stat-card__link">Voir les réclamations &rarr;</a>
         </div>
       </section>
@@ -50,18 +50,26 @@
                 <span class="order-item__time">{{ \Carbon\Carbon::parse($cmd->date_commande)->format('H:i') }}</span>
               </div>
             @empty
-              <div class="order-item">
-                <div><strong class="order-item__num">n° 207</strong> Farida SANKE-NKWEA 800F</div>
-                <span class="order-item__time">23:09</span>
-              </div>
+              <div class="order-item">Aucune commande à valider.</div>
             @endforelse
           </div>
         </div>
 
         <div>
           <h2 class="section-title">Réclamations en attente</h2>
-          <div class="empty-card">
-            Aucune réclamation en attente.
+          <div class="card-list">
+            @forelse ($reclamationsEnAttente as $reclamation)
+              <div class="order-item">
+                <div>
+                  <strong>Réclamation R-{{ $reclamation->id_reclamation }}</strong>
+                  {{ $reclamation->utilisateur->nom ?? 'Étudiant' }}
+                  <p>{{ $reclamation->objet }}</p>
+                </div>
+                <a href="{{ route('employe.reclamations') }}">Consulter</a>
+              </div>
+            @empty
+              <div class="empty-card">Aucune réclamation en attente.</div>
+            @endforelse
           </div>
         </div>
       </section>
