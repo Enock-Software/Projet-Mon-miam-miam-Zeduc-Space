@@ -1,0 +1,118 @@
+html { font-size: clamp(9px, 0.9vw, 18px); }
+
+:root {
+  --noir: #000;
+  --creme: #faf7f0;
+  --beige: #e6d3a3;
+  --or: #a97c2f;
+  --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--serif); background: var(--creme); color: #111; }
+a { color: inherit; text-decoration: none; }
+
+/* ---------- Mise en page : sidebar + contenu ---------- */
+.page { display: grid; grid-template-columns: 23rem 1fr; min-height: 100vh; }
+
+/* ---------- Sidebar ---------- */
+.sidebar { background: var(--noir); color: var(--beige); }
+
+.logo {
+  display: flex; align-items: center; gap: .9rem;
+  padding: .5rem 1.3rem; height: 4.6rem;
+  border-bottom: 1px solid #444;
+}
+.logo img { width: 2.8rem; height: 2.8rem; object-fit: contain; }
+.logo span { font-size: 1.55rem; color: #fff; text-transform: uppercase; white-space: nowrap; }
+.logo em { color: var(--or); }
+
+.sidebar__title {
+  display: flex; align-items: center; gap: .8rem;
+  margin: 2.6rem 1.5rem 0; font-style: italic; font-size: 1.15rem; color: #ddd;
+}
+.sidebar__title::before, .sidebar__title::after {
+  content: ""; flex: 1; height: 1px; background: var(--or);
+}
+
+.nav { margin-top: 2.2rem; display: flex; flex-direction: column; gap: .8rem; padding: 0 3rem; }
+.nav a {
+  text-align: center; font-size: 1.35rem; padding: .85rem 0;
+  border-radius: .8rem; color: var(--beige);
+}
+.nav a:hover { background: #161616; }
+.nav a.is-active { background: var(--beige); color: #000; }   /* lien actif */
+
+/* ---------- En-tête (Bienvenue / nom) ---------- */
+.welcome { height: 5.2rem; padding: .7rem 2rem 0; border-bottom: 1px solid #ccc4b2; }
+.welcome small { display: block; font-size: 1.05rem; color: var(--or); padding-left: .2rem; }
+.welcome h1 { font-size: 2.3rem; font-weight: 500; line-height: 1.1; }
+
+/* Couleurs supplémentaires pour ces pages */
+:root { --gris: #6b6b6b; --sable: #cdbb96; }
+[hidden] { display: none !important; }
+
+/* ---------- Champs de saisie (communs) ---------- */
+.input {
+  display: block; width: 100%;
+  font-family: var(--serif); color: #222;
+  background: #fff; border: 1px solid #333;
+}
+.input::placeholder { color: #777; }
+.input:focus-visible { outline: 2px solid var(--or); outline-offset: 2px; }
+
+/* ---------- Boutons ---------- */
+.pill {
+  display: inline-block; text-align: center; cursor: pointer;
+  font-family: var(--serif); font-weight: 600; color: #000;
+  border: 1px solid #333; border-radius: 999px;
+}
+.pill:hover { filter: brightness(.95); }
+.pill:focus-visible { outline: 2px solid var(--or); outline-offset: 2px; }
+.pill--primary { background: var(--sable); border-color: var(--sable); }
+.pill--ghost   { background: #fff; }
+.pill--dark    { background: #000; color: #fff; border-color: #000; }
+
+/* ---------- Titre ---------- */
+.title { font-size: 2.2rem; font-weight: 500; padding: 2.4rem 2.6rem 0; }
+
+/* ---------- 2 cartes côte à côte ---------- */
+.profile {
+  display: grid;
+  grid-template-columns: 32.4fr 31fr;
+  gap: .8rem;
+  padding: 1.6rem 1.3rem 2.5rem;
+  align-items: start;
+}
+.card { border: 1px solid #333; border-radius: 1.3rem; }
+.card__title { font-size: 1.4rem; font-weight: 600; }
+
+/* ---------- Carte "Informations personnelles" ---------- */
+.card--info { min-height: 46rem; padding: 1.2rem 1.9rem 2rem; display: flex; flex-direction: column; }
+.f { margin-top: 2.4rem; }
+.f label { display: block; font-size: 1.25rem; margin: 0 0 .5rem .6rem; }
+.f .input { height: 4.1rem; border-radius: 1rem; padding: 0 1.3rem; font-size: 1.2rem; }
+
+.save { align-self: flex-start; margin-top: 2.6rem; font-size: 1.1rem; padding: .7rem 1.5rem; border: none; }
+
+/* ---------- Carte "Mot de passe" ---------- */
+.card--pw { min-height: 24rem; padding: 1.2rem 1.5rem 1.3rem; display: flex; flex-direction: column; }
+.card--pw .card__title { font-size: 1.2rem; }
+.f2 { margin-top: 1.3rem; }
+.f2 label { display: block; font-size: 1rem; margin: 0 0 .4rem .2rem; }
+.f2 .input { height: 2.8rem; border-radius: .6rem; padding: 0 1rem; font-size: 1rem; }
+.change { margin-top: 1rem; align-self: flex-start; font-size: .85rem; padding: .4rem 1.2rem; border: none; }
+.logout { margin-top: auto; align-self: flex-end; font-size: .9rem; font-weight: 400; padding: .6rem 1.2rem; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 800px) {
+  html { font-size: 14px; }
+  .page { grid-template-columns: 1fr; }
+  .sidebar__title { display: none; }
+  .nav { flex-direction: row; overflow-x: auto; padding: 1rem; margin-top: 0; }
+  .nav a { white-space: nowrap; padding: .6rem 1rem; }
+  .title { padding: 2rem 1rem 0; }
+  .profile { grid-template-columns: 1fr; padding: 1.5rem 1rem 2rem; gap: 1.2rem; }
+  .card--info, .card--pw { min-height: 0; }
+  .logout { margin-top: 2rem; }
+}

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mon Miam Miam – Paiement</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <!-- Style de la page -->
+  <link rel="stylesheet" href="styles/Paiement.css">
+  <link rel="stylesheet" href="styles/animations.css">
+</head>
+<body>
+  <div class="page">
+
+    <!-- ========== SIDEBAR (le lien "Panier" reste actif sur ces pages) ========== -->
+    <aside class="sidebar">
+      <div class="logo">
+        <img src="assets/logo.png" alt="">
+        <span>Mon <em>Miam</em> Miam</span>
+      </div>
+      <p class="sidebar__title">Espace Étudiants</p>
+      <nav class="nav">
+        <a href="index.html" class="nav__link">Tableau de Bord</a>
+        <a href="commander.html" class="nav__link">Commander</a>
+        <a href="Mes_commandes.html" class="nav__link">Mes commandes</a>
+        <a href="Panier.html" class="nav__link is-active" id="cart-nav-link">
+          Panier <span class="cart-badge" id="cart-badge">0</span>
+        </a>
+        <a href="Fidelite.html" class="nav__link">Fidélité</a>
+        <a href="Parrainage.html" class="nav__link">Parrainage</a>
+        <a href="Reclamations.html" class="nav__link">Réclamations</a>
+        <a href="Profil.html" class="nav__link">Profil</a>
+      </nav>
+    </aside>
+
+    <main>
+      <header class="welcome">
+        <small>Bienvenue!!!</small>
+        <h1>Britanny</h1>
+      </header>
+
+      <section class="pay">
+
+        <!-- ===== Colonne de gauche ===== -->
+        <div class="pay__left">
+          <article class="recap">
+            <h2 class="recap__title">Récapitulatif</h2>
+            <p><span>1 x Poulet DG</span></p>
+            <p><span>Réduction points</span><span>-1000F</span></p>
+            <p class="recap__total"><span>Total</span><span>1000F</span></p>
+          </article>
+
+          <h2 class="label">Mode de service</h2>
+          <div class="choices" data-group="service">
+            <button class="opt is-selected" type="button" data-value="place">Sur place</button>
+            <button class="opt" type="button" data-value="livraison">Livraison</button>
+          </div>
+
+          <!-- Affiché si "Sur place" -->
+          <div class="field" id="fieldHeure">
+            <label class="label" for="heure">Heure d'arrivée</label>
+            <input class="input" id="heure" type="text" value="12:30">
+          </div>
+
+          <!-- Affiché si "Livraison" -->
+          <div class="field" id="fieldLieu" hidden>
+            <label class="label" for="lieu">Lieu</label>
+            <input class="input" id="lieu" type="text" placeholder="Cité Makira">
+          </div>
+        </div>
+
+        <!-- ===== Colonne de droite ===== -->
+        <div class="pay__right">
+          <h2 class="label">Paiement</h2>
+          <div class="choices" data-group="paiement">
+            <button class="opt is-selected" type="button" data-value="orange">Orange Money</button>
+            <button class="opt" type="button" data-value="mtn">MTN Money</button>
+            <button class="opt" type="button" data-value="cash">Cash</button>
+            <button class="opt" type="button" data-value="points">Points uniquement</button>
+          </div>
+
+          <!-- Le numéro disparaît pour "Cash" et "Points uniquement" -->
+          <div class="field" id="fieldNum">
+            <label class="small" id="numLabel" for="num">Numéro Orange</label>
+            <input class="input" id="num" type="tel">
+          </div>
+        </div>
+
+        <!-- ===== Boutons du bas ===== -->
+        <div class="pay__actions">
+          <a class="pill pill--ghost" href="Panier.html">Retour au panier</a>
+          <a class="pill pill--primary" href="Confirmation.html">Confirmer la commande</a>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script>
+    var fieldHeure = document.getElementById("fieldHeure");
+    var fieldLieu  = document.getElementById("fieldLieu");
+    var fieldNum   = document.getElementById("fieldNum");
+    var numLabel   = document.getElementById("numLabel");
+
+    // Montre / cache les champs selon le choix
+    function maj(groupe, valeur) {
+      if (groupe === "service") {
+        fieldHeure.hidden = valeur !== "place";       // heure d'arrivée : sur place
+        fieldLieu.hidden  = valeur !== "livraison";   // lieu : livraison
+      } else {
+        var noms = { orange: "Numéro Orange", mtn: "Numéro MTN" };
+        fieldNum.hidden = !noms[valeur];              // pas de numéro pour cash / points
+        if (noms[valeur]) numLabel.textContent = noms[valeur];
+      }
+    }
+
+    // Un seul bouton sélectionné par groupe
+    document.querySelectorAll(".choices").forEach(function (groupe) {
+      groupe.addEventListener("click", function (e) {
+        var bouton = e.target.closest(".opt");
+        if (!bouton) return;
+        groupe.querySelectorAll(".opt").forEach(function (b) { b.classList.remove("is-selected"); });
+        bouton.classList.add("is-selected");
+        maj(groupe.dataset.group, bouton.dataset.value);
+      });
+    });
+  </script>
+  <script src="scripts/script.js"></script>
+</body>
+</html>

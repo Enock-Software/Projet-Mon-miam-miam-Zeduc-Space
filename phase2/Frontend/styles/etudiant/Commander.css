@@ -1,0 +1,60 @@
+:root { --sable: #cdbb96; --or-clair: #d9c08e; }
+[hidden] { display: none !important; }   /* plat masqué par un onglet */
+
+/* Onglets de catégories */
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);   /* 5 onglets de même largeur */
+  gap: 3.9rem;
+  padding: 1.4rem .6rem 0 1.6rem;
+}
+.tab {
+  font-family: var(--serif); font-size: 1.25rem; color: #000;
+  padding: .75rem 0;
+  border: 1px solid var(--bordure); border-radius: 999px;
+  background: #fff; cursor: pointer;
+}
+.tab:hover { background: #f3ecd9; }
+.tab.is-active { background: var(--sable); border-color: #8f8161; font-weight: 600; }  /* onglet choisi */
+.tab:focus-visible { outline: 2px solid var(--or); outline-offset: 2px; }
+
+/* Liste des plats*/
+.plats {
+  display: grid;
+  gap: 2.4rem;                             /* espace entre les cartes */
+  padding: 2.5rem 4.1rem 3rem 1.6rem;
+}
+
+/* Carte noire d'un plat */
+.plat {
+  display: flex; align-items: center;
+  min-height: 10.2rem;
+  background: var(--noir); color: #fff;
+  border-radius: .8rem; overflow: hidden;
+}
+.plat__img {
+  width: 14rem; height: 10.2rem;
+  object-fit: cover;                       /* la photo remplit sans se déformer */
+  flex-shrink: 0;
+}
+
+/* Texte du plat */
+.plat__info { padding: 1rem 1.6rem; }
+.plat__cat   { font-size: 1.3rem; color: var(--or-clair); }
+.plat__name  { font-size: 1.95rem; font-weight: 400; margin: .3rem 0 .6rem; }
+.plat__price { font-size: 1.8rem; color: var(--or-clair); }
+
+/* Photo à gauche : le texte est poussé vers la droite de la carte */
+.plat--left .plat__info { margin-left: auto; width: 30%; padding-right: 3rem; }
+
+/* Photo à droite : on inverse l'ordre, le texte reste à gauche */
+.plat--right { flex-direction: row-reverse; }
+.plat--right .plat__info { margin-right: auto; padding-left: 1.8rem; }
+
+/* Mobile */
+@media (max-width: 800px) {
+  .tabs { grid-template-columns: repeat(2, 1fr); gap: 1rem; padding: 1rem; }
+  .plats { padding: 1.5rem 1rem 2rem; gap: 1.4rem; }
+  .plat__img { width: 9rem; }
+  .plat--left .plat__info { width: auto; padding-right: 1rem; }
+}

@@ -1,0 +1,332 @@
+/* --- VARIABLES & REZET --- */
+:root {
+  --bg-cream: #fbf9f4;
+  --bg-dark: #000000;
+  --color-primary: #1a1a1a;
+  --color-gold-tag: #9a7b4f;
+  --color-gold-btn: #ceb893;
+  --color-gold-light: #f5eedf;
+  --color-muted: #777777;
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: var(--font-sans);
+  background-color: #dcdcdc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* Container Split Screen */
+.auth-container {
+  display: flex;
+  width: 900px;
+  min-height: 620px;
+  background-color: var(--bg-cream);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+
+
+/* --- BANNIÈRE VISUELLE (GAUCHE / DROITE) --- */
+.auth-banner {
+  flex: 1;
+  background-color: var(--bg-dark);
+  position: relative;
+  color: #ffffff;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.auth-banner__overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 10% 80%, rgba(0,0,0,0.1), rgba(0,0,0,0.85)),
+              url('../Assets/poulet-dg.jpeg') left bottom / 100% auto no-repeat;
+  z-index: 1;
+}
+
+.auth-banner__floral {
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  width: 180px;
+  opacity: 0.85;
+  z-index: 2;
+  transform: rotate(-10deg);
+}
+
+.auth-banner__brand {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.auth-banner__brand--right {
+  justify-content: flex-end;
+}
+
+.auth-banner__brand .brand-logo {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  object-fit: contain;
+}
+
+.auth-banner__brand .highlight {
+  color: var(--color-gold-tag);
+  font-style: italic;
+}
+
+.auth-banner__content {
+  position: relative;
+  z-index: 3;
+  margin-bottom: 30px;
+  text-align: right;
+  padding-left: 40px;
+}
+
+.auth-banner__tag {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: var(--color-gold-tag);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.auth-banner__title {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  line-height: 1.2;
+  margin-bottom: 15px;
+}
+
+.auth-banner__title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--color-gold-btn);
+}
+
+.auth-banner__desc {
+  font-size: 11px;
+  color: #cccccc;
+  line-height: 1.5;
+}
+
+.auth-banner__bullets {
+  list-style: none;
+  font-size: 11px;
+  color: #dddddd;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+}
+
+.auth-banner__bullets li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.auth-banner__bullets span {
+  color: var(--color-gold-tag);
+}
+
+/* --- FORMULAIRE --- */
+.auth-form {
+  flex: 1;
+  background-color: var(--bg-cream);
+  padding: 35px 45px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.auth-form__header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.auth-form__tag {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--color-gold-tag);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.auth-form__title {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  color: var(--color-primary);
+  margin-bottom: 5px;
+}
+
+.auth-form__subtitle {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+/* Elements de Formulaire */
+.form-group {
+  margin-bottom: 14px;
+}
+
+.form-group--row {
+  display: flex;
+  gap: 12px;
+}
+
+.form-group--row .form-group {
+  flex: 1;
+}
+
+.form-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--color-primary);
+  margin-bottom: 5px;
+  text-transform: uppercase;
+}
+
+.form-label--optional {
+  color: var(--color-gold-tag);
+  text-transform: none;
+  font-weight: 500;
+}
+
+.form-input {
+  width: 100%;
+  padding: 10px 16px;
+  border-radius: 20px;
+  border: 1px solid #ffffff;
+  background-color: #ffffff;
+  font-size: 12px;
+  color: var(--color-primary);
+  outline: none;
+}
+
+.form-input::placeholder {
+  color: #bbb;
+}
+
+.form-flex-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.form-link {
+  font-size: 10px;
+  color: var(--color-gold-tag);
+  text-decoration: none;
+}
+
+.form-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--color-primary);
+  margin: 15px 0;
+}
+
+.form-checkbox input {
+  accent-color: var(--color-gold-tag);
+}
+
+/* Tabs Toggle (Étudiant / Personnel) */
+.form-toggle {
+  display: flex;
+  background-color: #ffffff;
+  border-radius: 20px;
+  padding: 2px;
+  border: 1px solid #eee;
+  margin-bottom: 15px;
+}
+
+.form-toggle__btn {
+  flex: 1;
+  padding: 6px;
+  border: none;
+  background: transparent;
+  border-radius: 18px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-muted);
+  cursor: pointer;
+}
+
+.form-toggle__btn--active {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+/* Boutons */
+.btn-submit {
+  width: 100%;
+  padding: 11px;
+  border-radius: 20px;
+  border: none;
+  background-color: var(--color-gold-btn);
+  color: var(--color-primary);
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+
+.btn-google {
+  width: 100%;
+  padding: 10px;
+  border-radius: 20px;
+  border: 1px solid #333333;
+  background-color: #f4f6f0;
+  color: var(--color-primary);
+  font-weight: 600;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.auth-form__footer {
+  text-align: center;
+  font-size: 11px;
+  color: var(--color-muted);
+  margin-top: 15px;
+}
+
+.auth-form__footer a {
+  color: var(--color-primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Astuce Box */
+.tip-box {
+  background-color: var(--color-gold-light);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 10px;
+  color: #7a613b;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 15px;
+}

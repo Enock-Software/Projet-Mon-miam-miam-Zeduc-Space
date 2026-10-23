@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mon Miam Miam – Panier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <!-- Style de la page -->
+  <link rel="stylesheet" href="styles/Panier.css">
+  <link rel="stylesheet" href="styles/animations.css">
+</head>
+<body>
+  <div class="page">
+
+    <!-- ========== SIDEBAR (le lien "Panier" reste actif sur ces pages) ========== -->
+    <aside class="sidebar">
+      <div class="logo">
+        <img src="assets/logo.png" alt="">
+        <span>Mon <em>Miam</em> Miam</span>
+      </div>
+      <p class="sidebar__title">Espace Étudiants</p>
+      <nav class="nav">
+        <a href="index.html" class="nav__link">Tableau de Bord</a>
+        <a href="Commander.html" class="nav__link">Commander</a>
+        <a href="Mes_commandes.html" class="nav__link">Mes commandes</a>
+        <a href="Panier.html" class="nav__link is-active" id="cart-nav-link">
+          Panier <span class="cart-badge" id="cart-badge">0</span>
+        </a>
+        <a href="Fidelite.html" class="nav__link">Fidélité</a>
+        <a href="Parrainage.html" class="nav__link">Parrainage</a>
+        <a href="Reclamations.html" class="nav__link">Réclamations</a>
+        <a href="Profil.html" class="nav__link">Profil</a>
+      </nav>
+    </aside>
+
+    <main>
+      <header class="welcome">
+        <small>Bienvenue!!!</small>
+        <h1>Britanny</h1>
+      </header>
+
+      <section class="cart">
+
+        <!-- Conteneur dans lequel script.js injectera tous les plats commandés -->
+        <div id="cart-items-container">
+          <!-- Les articles s'afficheront ici automatiquement -->
+        </div>
+
+        <!-- Récapitulatif du total -->
+        <article class="summary">
+          <label class="points-opt">
+            <input type="checkbox" id="usePts">
+            <span>*Utiliser mes points (15 points = 1000F) ; <b>1240 points</b></span>
+          </label>
+
+          <p class="line line--total"><span>Total</span><b id="total">0F</b></p>
+          <p class="line line--red"><span id="redLabel">Réduction(-0 points)</span><b id="red">0 F</b></p>
+
+          <div class="actions">
+            <a class="pill pill--primary" href="Paiement.html">Passer au paiement</a>
+            <a class="pill pill--ghost" href="Commander.html">Continuer mes achats</a>
+          </div>
+        </article>
+
+      </section>
+    </main>
+  </div>
+  <script src="scripts/script.js"></script>
+</body>
+</html>
